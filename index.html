@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OBSA PICTURE — Professional photography and videography in Ethiopia.">
+  <title>OBSA PICTURE | Capture • Create • Cherish</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="topbar"><div class="wrap top-inner">
+    <span>☎ +251 912 345 678</span><span>✉ obsapicture@gmail.com</span><span>⌖ Addis Ababa, Ethiopia</span>
+    <div class="lang"><button data-lang="om">🇪🇹 Afaan Oromoo</button><button data-lang="en">🇬🇧 English</button><button data-lang="am">🇪🇹 አማርኛ</button></div>
+  </div></div>
+  <header class="header"><div class="wrap nav">
+    <a class="brand" href="#"><span class="brand-icon">◉</span><span>OBSA <b>PICTURE</b><small>Capture • Create • Cherish</small></span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="mainNav"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#booking">Booking</a><a href="#contact">Contact</a></nav>
+  </div></header>
+  <main>
+    <section class="hero" id="home"><div class="hero-shade"></div><div class="wrap hero-content">
+      <p class="script">Welcome to</p><h1>OBSA <em>PICTURE</em></h1><h2>Professional Photography Studio</h2>
+      <p class="hero-copy">Capture your special moments, forever...</p>
+      <a class="btn gradient" href="#booking">▣ &nbsp; Book Now <span>›</span></a>
+    </div><div class="hero-dots">●　●　●</div></section>
+    <section class="services-panel wrap" id="services"><h2 class="section-title">Our <em>Services</em></h2><div class="service-grid" id="servicesGrid">
+      <article class="service-card"><span>💍</span><h3>Wedding<br>Photography</h3></article>
+      <article class="service-card"><span>🎓</span><h3>Graduation<br>Photography</h3></article>
+      <article class="service-card"><span>🧑‍🤝‍🧑</span><h3>Portrait<br>Photography</h3></article>
+      <article class="service-card"><span>📸</span><h3>Studio<br>Photography</h3></article>
+      <article class="service-card"><span>🎉</span><h3>Event<br>Photography</h3></article>
+      <article class="service-card"><span>🎥</span><h3>Videography</h3></article>
+      <article class="service-card"><span>🚁</span><h3>Drone<br>Photography</h3></article>
+      <article class="service-card"><span>🖼️</span><h3>Photo Printing<br>& Framing</h3></article>
+    </div></section>
+    <section class="gallery-section" id="gallery"><div class="wrap"><div class="section-heading"><h2>Our <em>Gallery</em></h2><a class="btn small" href="#galleryGrid">View Gallery →</a></div><div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-placeholder">Your best moments<br><small>Gallery photos appear here</small></div>
+    </div></div></section>
+    <section class="about wrap" id="about"><div><p class="eyebrow">WHO WE ARE</p><h2>We make your moments <em>timeless.</em></h2><p>OBSA PICTURE is dedicated to capturing life's most meaningful moments through creative photography and professional video production.</p><a class="btn gold" href="#contact">Contact Us →</a></div><div class="about-mark">OBSA<br><em>PICTURE</em><small>CAPTURE • CREATE • CHERISH</small></div></section>
+    <section class="booking-section" id="booking"><div class="wrap booking-layout"><div><p class="eyebrow">LET'S PLAN YOUR DAY</p><h2>Book a <em>session</em></h2><p>Tell us about your event. Our team will contact you to confirm the details.</p></div>
+      <form id="bookingForm" class="form-card"><div class="form-row"><label>Full name<input name="customer_name" required placeholder="Your name"></label><label>Phone number<input name="phone" required placeholder="+251..."></label></div>
+      <div class="form-row"><label>Email<input name="email" type="email" placeholder="you@example.com"></label><label>Service<select name="service" required><option value="">Choose a service</option><option>Wedding Photography</option><option>Graduation Photography</option><option>Portrait Photography</option><option>Studio Photography</option><option>Event Photography</option><option>Videography</option><option>Drone Photography</option><option>Photo Printing & Framing</option></select></label></div>
+      <div class="form-row"><label>Preferred date<input name="event_date" type="date"></label><label>Location<input name="location" placeholder="Event location"></label></div>
+      <label>Message<textarea name="message" rows="3" placeholder="Tell us more about your event"></textarea></label><button class="btn gradient" type="submit">Send Booking Request →</button><p id="bookingStatus" class="form-status"></p></form>
+    </div></section>
+    <section class="contact wrap" id="contact"><div><p class="eyebrow">GET IN TOUCH</p><h2>Let's capture <em>your story.</em></h2><p>☎ +251 912 345 678<br>✉ obsapicture@gmail.com<br>⌖ Addis Ababa, Ethiopia</p></div>
+      <form id="messageForm" class="form-card"><h3>Send us a message</h3><label>Your name<input name="name" required></label><label>Email<input name="email" type="email"></label><label>Message<textarea name="message" rows="4" required></textarea></label><button class="btn gold">Send Message →</button><p id="messageStatus" class="form-status"></p></form>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-icon">◉</span><span>OBSA <b>PICTURE</b><small>Capture • Create • Cherish</small></span></a><p>© <span id="year"></span> OBSA PICTURE. All Rights Reserved.</p><a href="admin.html" class="admin-link">Admin Login</a></div></footer>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
