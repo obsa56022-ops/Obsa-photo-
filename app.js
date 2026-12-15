@@ -50,41 +50,24 @@ let currentLanguage = localStorage.getItem("obsa_language") || "om";
 
 function setLanguage(language) {
 
-    if (!["om", "am"].includes(language)) {
-        return;
-    }
+    if (!["om", "en", "am"].includes(language)) return;
 
     currentLanguage = language;
-
     localStorage.setItem("obsa_language", language);
-
     document.documentElement.lang = language;
 
-    // Change text content
-    document.querySelectorAll("[data-om][data-am]").forEach(element => {
-
-        const translatedText = element.getAttribute(
-            language === "om" ? "data-om" : "data-am"
-        );
-
-        if (translatedText !== null) {
-            element.textContent = translatedText;
-        }
-
+    document.querySelectorAll("[data-om][data-en][data-am]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + language);
     });
 
-    // Change placeholders
-    document.querySelectorAll("[data-placeholder-om][data-placeholder-am]")
-        .forEach(element => {
+    document.querySelectorAll("[data-placeholder-om][data-placeholder-en][data-placeholder-am]").forEach(element => {
+        element.placeholder = element.getAttribute("data-placeholder-" + language);
+    });
 
-            element.placeholder = element.getAttribute(
-                language === "om"
-                    ? "data-placeholder-om"
-                    : "data-placeholder-am"
-            );
-
-        });
-
+    document.querySelectorAll("[data-lang]").forEach(button => {
+        button.classList.toggle("active", button.dataset.lang === language);
+    });
+        }
     // Change button active status
     document.querySelectorAll("[data-lang]").forEach(button => {
 
