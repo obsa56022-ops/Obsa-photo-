@@ -1,3 +1,4 @@
+let currentLanguage = localStorage.getItem("obsa_language") || "om";
 const cfg = window.OBSA_CONFIG || {};
 
 const configured =
