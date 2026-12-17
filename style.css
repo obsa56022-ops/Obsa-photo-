@@ -854,3 +854,117 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 }
+/* OBSA BRAND GRADIENT */
+:root {
+  --brand-gradient: linear-gradient(
+    110deg,
+    #ff1717,
+    #ffc928,
+    #00c853,
+    #087cff
+  );
+
+  --brand-red: #ff1717;
+  --brand-gold: #ffc928;
+  --brand-green: #00c853;
+  --brand-blue: #087cff;
+  --brand-black: #07090d;
+}
+
+body {
+  background: var(--brand-black);
+}
+
+.brand b,
+.brand-icon,
+.script,
+.eyebrow {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn.gradient {
+  background: var(--brand-gradient);
+  color: white;
+  border: 0;
+  box-shadow: 0 5px 20px #0008;
+}
+
+.btn.gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #087cff55;
+}
+
+.package-card:hover,
+.form-card:focus-within {
+  border-color: var(--brand-gold);
+}
+
+.deposit-notice {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#111522, #111522) padding-box,
+    var(--brand-gradient) border-box;
+  border-radius: 13px;
+}
+
+.payment-box {
+  padding: 18px;
+  color: white;
+}
+
+.payment-box h3 {
+  color: var(--brand-gold);
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff20;
+  flex-wrap: wrap;
+}
+
+.account-row button {
+  background: var(--brand-gradient);
+  color: white;
+  border: 0;
+  padding: 8px 17px;
+  border-radius: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.account-row button:active {
+  transform: scale(.95);
+}
+
+#copyStatus {
+  color: var(--brand-green);
+  font-weight: 700;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--brand-blue);
+  border-color: transparent;
+}
+
+@media(max-width:650px) {
+  .account-row {
+    align-items: flex-start;
+  }
+
+  .account-row button {
+    min-width: 75px;
+  }
+
+  .payment-box {
+    padding: 13px;
+  }
+    }
