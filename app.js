@@ -88,3 +88,21 @@ loadPublicContent();
 loadPackages();
 loadWebsiteSettings();
 document.querySelectorAll("[data-package]").forEach(a=>a.addEventListener("click",()=>{const sel=$("bookingPackage");if(sel)sel.value=a.dataset.package;}));
+async function copyAccount(number, button) {
+  try {
+    await navigator.clipboard.writeText(number);
+    button.textContent = "Copied ✓";
+
+    setTimeout(() => {
+      button.textContent = "Copy";
+    }, 1800);
+  } catch (error) {
+    const input = document.createElement("textarea");
+    input.value = number;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+    button.textContent = "Copied ✓";
+  }
+               }
