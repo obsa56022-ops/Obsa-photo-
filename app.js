@@ -1,360 +1,66 @@
-const cfg = window.OBSA_CONFIG || {};
-
-const configured =
-    cfg.SUPABASE_URL?.startsWith("https://") &&
-    cfg.SUPABASE_ANON_KEY &&
-    cfg.SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
-
-const db = configured
-    ? window.supabase.createClient(
-        cfg.SUPABASE_URL,
-        cfg.SUPABASE_ANON_KEY
-    )
-    : null;
-
-
-// =============================
-// LANGUAGE SYSTEM
-// =============================
-
-let currentLanguage =
-    localStorage.getItem("obsa_language") || "om";
-
-function setLanguage(language) {
-
-    if (!["om", "en", "am"].includes(language)) {
-        return;
-    }
-
-    currentLanguage = language;
-
-    localStorage.setItem("obsa_language", language);
-
-    document.documentElement.lang = language;
-
-    // Translate all HTML text
-    document.querySelectorAll("[data-om][data-en][data-am]")
-        .forEach(element => {
-
-            const translation = element.getAttribute(
-                "data-" + language
-            );
-
-            if (translation !== null) {
-                element.textContent = translation;
-            }
-
-        });
-
-    // Translate placeholders
-    document.querySelectorAll(
-        "[data-placeholder-om][data-placeholder-en][data-placeholder-am]"
-    ).forEach(element => {
-
-        element.placeholder =
-            element.getAttribute("data-placeholder-" + language);
-
-    });
-
-    // Update active language button
-    document.querySelectorAll("[data-lang]").forEach(button => {
-
-        button.classList.toggle(
-            "active",
-            button.dataset.lang === language
-        );
-
-    });
-
+const cfg=window.OBSA_CONFIG||{};
+const configured=cfg.SUPABASE_URL?.startsWith("https://")&&cfg.SUPABASE_ANON_KEY&&cfg.SUPABASE_ANON_KEY!=="YOUR_SUPABASE_ANON_KEY";
+const db=configured?window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+$("menuBtn").addEventListener("click",()=>$("mainNav").classList.toggle("open"));
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>$("mainNav").classList.remove("open")));
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function setLanguage(lang){
+ if(!["om","en","am"].includes(lang))lang="om";
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-om][data-en][data-am]").forEach(el=>{
+  const value=el.dataset[lang]; if(value==null)return;
+  if(el.matches("input,textarea"))el.placeholder=value; else el.textContent=value;
+ });
+ document.querySelectorAll("[data-placeholder-om]").forEach(el=>{const v=el.getAttribute("data-placeholder-"+lang);if(v)el.placeholder=v});
+ document.querySelectorAll("select option[data-om]").forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en});
+ document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+ localStorage.setItem("obsa-language",lang);
 }
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+setLanguage(localStorage.getItem("obsa-language")||"om");
 
-
-// Language buttons
-document.querySelectorAll("[data-lang]").forEach(button => {
-
-    button.addEventListener("click", function () {
-
-        setLanguage(this.dataset.lang);
-
-    });
-
-});
-
-
-// =============================
-// YEAR
-// =============================
-
-const year = document.getElementById("year");
-
-if (year) {
-    year.textContent = new Date().getFullYear();
+async function loadPublicContent(){
+ if(!db)return;
+ const {data:services}=await db.from("services").select("*").eq("is_active",true).order("sort_order");
+ if(services?.length)$("servicesGrid").innerHTML=services.map(s=>`<article class="service-card"><span>${escapeHtml(s.icon||"📷")}</span><h3>${escapeHtml(s.name)}</h3>${s.description?`<small>${escapeHtml(s.description)}</small>`:""}</article>`).join("");
+ const {data:photos,error}=await db.from("gallery").select("id,title,image_url").eq("is_published",true).order("created_at",{ascending:false}).range(0,99);
+ if(error)console.error("Gallery load:",error.message);
+ if(photos?.length)$("galleryGrid").innerHTML=photos.map(p=>`<img src="${safeUrl(p.image_url)}" alt="${escapeHtml(p.title||"OBSA PICTURE gallery photo")}" loading="lazy">`).join("");
 }
-
-
-// =============================
-// MOBILE MENU
-// =============================
-
-const menuBtn = document.getElementById("menuBtn");
-const mainNav = document.getElementById("mainNav");
-
-if (menuBtn && mainNav) {
-
-    menuBtn.addEventListener("click", () => {
-        mainNav.classList.toggle("open");
-    });
-
-    document.querySelectorAll("#mainNav a").forEach(link => {
-
-        link.addEventListener("click", () => {
-            mainNav.classList.remove("open");
-        });
-
-    });
-
+async function submitBooking(form){
+ const status=$("bookingStatus");status.textContent="";
+ if(!db){status.textContent="Website setup is not complete. Please contact OBSA.";return}
+ const fd=new FormData(form),proof=fd.get("payment_proof");
+ if(!(proof instanceof File)||!proof.size){status.textContent="Please upload your 200 ETB payment screenshot.";return}
+ if(!proof.type.startsWith("image/")){status.textContent="Please upload an image file.";return}
+ if(proof.size>5*1024*1024){status.textContent="Image must be 5 MB or smaller.";return}
+ status.textContent="Uploading payment proof...";
+ const safeName=proof.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=`pending/${crypto.randomUUID()}-${safeName}`;
+ const upload=await db.storage.from("payment-proofs").upload(path,proof,{upsert:false,contentType:proof.type});
+ if(upload.error){status.textContent="Payment proof upload failed: "+upload.error.message;return}
+ const row={
+  customer_name:fd.get("customer_name"),phone:fd.get("phone"),email:fd.get("email")||null,
+  service:fd.get("service"),event_date:fd.get("event_date")||null,location:fd.get("location")||null,
+  message:fd.get("message")||null,status:"pending",deposit_amount:200,deposit_status:"pending",payment_proof_path:path
+ };
+ status.textContent="Sending booking request...";
+ const {error}=await db.from("bookings").insert(row);
+ if(error){await db.storage.from("payment-proofs").remove([path]);status.textContent="Booking could not be submitted: "+error.message;return}
+ form.reset();
+ status.textContent="Your booking request and payment proof have been submitted. It is pending admin verification. Your booking is not confirmed until OBSA approves the payment.";
 }
-
-
-// =============================
-// SECURITY FUNCTIONS
-// =============================
-
-function escapeHtml(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[character]));
-
+async function submitMessage(form){
+ const status=$("messageStatus");status.textContent="";
+ if(!db){status.textContent="Website setup is not complete. Please contact OBSA.";return}
+ const values=Object.fromEntries(new FormData(form).entries());
+ const {error}=await db.from("messages").insert(values);
+ status.textContent=error?"Could not send. Please try again or contact us by phone.":"Thank you! Your message has been sent.";
+ if(!error)form.reset();
 }
-
-function safeUrl(value) {
-
-    try {
-
-        const url = new URL(value);
-
-        return ["https:", "http:"].includes(url.protocol)
-            ? url.href
-            : "";
-
-    } catch {
-
-        return "";
-
-    }
-
-}
-
-
-// =============================
-// LOAD PUBLIC CONTENT
-// =============================
-
-async function loadPublicContent() {
-
-    if (!db) return;
-
-    try {
-
-        // SERVICES
-        const { data: services, error: serviceError } =
-            await db.from("services")
-                .select("*")
-                .eq("is_active", true)
-                .order("sort_order");
-
-        if (!serviceError && services?.length) {
-
-            const grid = document.getElementById("servicesGrid");
-
-            if (grid) {
-
-                grid.innerHTML = services.map(service => {
-
-                    let name = service.name;
-                    let description = service.description;
-
-                    if (currentLanguage === "om") {
-                        name = service.name_om || name;
-                        description = service.description_om || description;
-                    }
-
-                    if (currentLanguage === "am") {
-                        name = service.name_am || name;
-                        description = service.description_am || description;
-                    }
-
-                    return `
-                        <article class="service-card">
-                            <span>${escapeHtml(service.icon || "📷")}</span>
-                            <h3>${escapeHtml(name)}</h3>
-                            ${
-                                description
-                                    ? `<small>${escapeHtml(description)}</small>`
-                                    : ""
-                            }
-                        </article>
-                    `;
-
-                }).join("");
-
-            }
-
-        }
-
-
-        // GALLERY
-        const { data: photos, error: galleryError } =
-            await db.from("gallery")
-                .select("*")
-                .eq("is_published", true)
-                .order("created_at", { ascending: false })
-                .limit(12);
-
-        if (!galleryError && photos?.length) {
-
-            const gallery = document.getElementById("galleryGrid");
-
-            if (gallery) {
-
-                gallery.innerHTML = photos.map(photo => {
-
-                    return `
-                        <img
-                            src="${safeUrl(photo.image_url)}"
-                            alt="${escapeHtml(photo.title || "OBSA PICTURE")}"
-                            loading="lazy"
-                        >
-                    `;
-
-                }).join("");
-
-            }
-
-        }
-
-    } catch (error) {
-
-        console.error("Content loading error:", error);
-
-    }
-
-}
-
-
-// =============================
-// FORM SUBMISSION
-// =============================
-
-async function submitTo(table, form, statusId) {
-
-    const status = document.getElementById(statusId);
-
-    if (!status) return;
-
-    status.textContent = "";
-
-    if (!db) {
-
-        status.textContent =
-            "Website setup is not complete. Please configure Supabase.";
-
-        return;
-
-    }
-
-    const values = Object.fromEntries(
-        new FormData(form).entries()
-    );
-
-    try {
-
-        const { error } = await db
-            .from(table)
-            .insert(values);
-
-        if (error) {
-
-            console.error(error);
-
-            status.textContent =
-                "Could not send. Please try again or contact us.";
-
-            return;
-
-        }
-
-        status.textContent =
-            currentLanguage === "am"
-                ? "እናመሰግናለን! ጥያቄዎ ተልኳል።"
-                : currentLanguage === "en"
-                    ? "Thank you! Your request has been sent."
-                    : "Galatoomaa! Gaaffiin keessan ergameera.";
-
-        form.reset();
-
-    } catch (error) {
-
-        console.error(error);
-
-        status.textContent = "Something went wrong.";
-
-    }
-
-}
-
-
-// BOOKING FORM
-
-const bookingForm = document.getElementById("bookingForm");
-
-if (bookingForm) {
-
-    bookingForm.addEventListener("submit", event => {
-
-        event.preventDefault();
-
-        submitTo(
-            "bookings",
-            event.currentTarget,
-            "bookingStatus"
-        );
-
-    });
-
-}
-
-
-// CONTACT FORM
-
-const messageForm = document.getElementById("messageForm");
-
-if (messageForm) {
-
-    messageForm.addEventListener("submit", event => {
-
-        event.preventDefault();
-
-        submitTo(
-            "messages",
-            event.currentTarget,
-            "messageStatus"
-        );
-
-    });
-
-}
-
-
-// =============================
-// START WEBSITE
-// =============================
-
-setLanguage(currentLanguage);
-
+$("bookingForm").addEventListener("submit",e=>{e.preventDefault();submitBooking(e.currentTarget)});
+$("messageForm").addEventListener("submit",e=>{e.preventDefault();submitMessage(e.currentTarget)});
 loadPublicContent();
