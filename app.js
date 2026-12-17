@@ -141,3 +141,169 @@ document.addEventListener("DOMContentLoaded", () => {
     observer.observe(element);
   });
 });
+/* =========================================
+OBSA PHOTOGRAPHY – NEW EFFECTS
+Add this at the END of app.js
+========================================= */
+
+/* 1. GALLERY LIGHTBOX */
+(function () {
+const gallery = document.getElementById("galleryGrid");
+if (!gallery) return;
+
+const lightbox = document.createElement("div");
+lightbox.id = "obsaLightbox";
+
+lightbox.innerHTML = "<button class="obsa-lightbox-close" aria-label="Close">&times;</button> <button class="obsa-lightbox-prev" aria-label="Previous">‹</button> <img src="" alt="Gallery preview"> <button class="obsa-lightbox-next" aria-label="Next">›</button> <p class="obsa-lightbox-caption"></p>";
+
+Object.assign(lightbox.style, {
+display: "none",
+position: "fixed",
+inset: "0",
+zIndex: "99999",
+background: "rgba(0,0,0,.95)",
+alignItems: "center",
+justifyContent: "center",
+flexDirection: "column",
+padding: "25px"
+});
+
+document.body.appendChild(lightbox);
+
+const preview = lightbox.querySelector("img");
+const caption = lightbox.querySelector(".obsa-lightbox-caption");
+
+Object.assign(preview.style, {
+maxWidth: "90%",
+maxHeight: "80vh",
+objectFit: "contain",
+borderRadius: "12px",
+boxShadow: "0 0 35px #000"
+});
+
+function images() {
+return [...gallery.querySelectorAll("img")];
+}
+
+let current = 0;
+
+function showImage(index) {
+const list = images();
+if (!list.length) return;
+
+current = (index + list.length) % list.length;
+preview.src = list[current].src;
+preview.alt = list[current].alt || "OBSA Photography";
+caption.textContent =
+  list[current].alt || `Photo ${current + 1} of ${list.length}`;
+
+lightbox.style.display = "flex";
+document.body.style.overflow = "hidden";
+
+}
+
+function closeLightbox() {
+lightbox.style.display = "none";
+document.body.style.overflow = "";
+}
+
+gallery.addEventListener("click", function (event) {
+const img = event.target.closest("img");
+if (!img) return;
+
+showImage(images().indexOf(img));
+
+});
+
+lightbox.querySelector(".obsa-lightbox-close")
+.addEventListener("click", closeLightbox);
+
+lightbox.querySelector(".obsa-lightbox-prev")
+.addEventListener("click", () => showImage(current - 1));
+
+lightbox.querySelector(".obsa-lightbox-next")
+.addEventListener("click", () => showImage(current + 1));
+
+lightbox.addEventListener("click", event => {
+if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", event => {
+if (lightbox.style.display !== "flex") return;
+
+if (event.key === "Escape") closeLightbox();
+if (event.key === "ArrowRight") showImage(current + 1);
+if (event.key === "ArrowLeft") showImage(current - 1);
+
+});
+})();
+
+/* 2. HERO AUTOMATIC SLIDESHOW */
+(function () {
+const hero = document.querySelector(".hero");
+if (!hero) return;
+
+const slides = [
+"https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=2000&q=85",
+"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=85",
+"https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=2000&q=85"
+];
+
+let activeSlide = 0;
+
+hero.style.transition = "background-image 1s ease";
+
+function changeSlide() {
+activeSlide = (activeSlide + 1) % slides.length;
+
+hero.style.backgroundImage = `
+  linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.38)),
+  linear-gradient(0deg, #07090f, transparent 40%),
+  url("${slides[activeSlide]}")
+`;
+
+hero.style.backgroundPosition = "center, center, center 38%";
+hero.style.backgroundSize = "cover";
+
+}
+
+slides.slice(1).forEach(src => {
+const img = new Image();
+img.src = src;
+});
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+setInterval(changeSlide, 6000);
+}
+})();
+
+/* 3. SMOOTH MOUSE TILT EFFECT */
+(function () {
+if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+return;
+}
+
+const cards = document.querySelectorAll(
+".service-card, .package-card, .stat-card"
+);
+
+cards.forEach(card => {
+card.addEventListener("mousemove", event => {
+const rect = card.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  const rotateX = ((y / rect.height) - 0.5) * -5;
+  const rotateY = ((x / rect.width) - 0.5) * 5;
+
+  card.style.transform =
+    `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+});
+
+card.addEventListener("mouseleave", () => {
+  card.style.transform = "";
+});
+
+});
+})();
