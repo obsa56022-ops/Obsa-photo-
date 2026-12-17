@@ -1386,3 +1386,127 @@ transition-duration: .01ms !important;
 scroll-behavior: auto !important;
 }
       }
+/* =====================================
+OBSA PHOTOGRAPHY – NEW EFFECTS
+===================================== */
+
+/* GALLERY LIGHTBOX */
+#obsaLightbox {
+animation: obsaFadeIn .3s ease;
+}
+
+#obsaLightbox button {
+position: absolute;
+border: 0;
+background: rgba(255,255,255,.12);
+color: white;
+font-size: 35px;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+cursor: pointer;
+transition: .3s ease;
+}
+
+#obsaLightbox button:hover {
+background: linear-gradient(135deg,#e31b36,#164bba);
+transform: scale(1.12);
+}
+
+.obsa-lightbox-close {
+top: 20px;
+right: 25px;
+}
+
+.obsa-lightbox-prev {
+left: 20px;
+top: 50%;
+}
+
+.obsa-lightbox-next {
+right: 20px;
+top: 50%;
+}
+
+.obsa-lightbox-caption {
+color: white;
+margin-top: 18px;
+font-size: 15px;
+text-align: center;
+}
+
+/* GALLERY HOVER */
+#galleryGrid img {
+cursor: zoom-in;
+transition: transform .4s ease, filter .4s ease;
+}
+
+#galleryGrid img:hover {
+transform: scale(1.045);
+filter: brightness(1.1);
+}
+
+/* CARD 3D EFFECT */
+.service-card,
+.package-card,
+.stat-card {
+transform-style: preserve-3d;
+transition: transform .25s ease, box-shadow .3s ease;
+will-change: transform;
+}
+
+/* BUTTON EFFECT */
+.btn,
+button {
+transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.btn:hover,
+button:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 25px rgba(22,75,186,.2);
+}
+
+/* FADE ANIMATION */
+@keyframes obsaFadeIn {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}
+
+/* MOBILE LIGHTBOX */
+@media(max-width:600px) {
+#obsaLightbox {
+padding: 12px;
+}
+
+#obsaLightbox img {
+max-width: 95%;
+max-height: 70vh;
+}
+
+.obsa-lightbox-prev {
+left: 5px;
+}
+
+.obsa-lightbox-next {
+right: 5px;
+}
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+#obsaLightbox,
+#galleryGrid img,
+.service-card,
+.package-card,
+.stat-card,
+.btn,
+button {
+animation: none !important;
+transition: none !important;
+}
+  }
