@@ -15,9 +15,9 @@
   <div class="topbar">
     <div class="wrap top-inner">
 
-      <span>☎ +251 947 162 856</span>
-      <span>✉ Lamiobsa18@gmail.com</span>
-      <span>⌖ Ambo, Oromia, Ethiopia</span>
+      <span>☎ <span data-setting="phone">+251 947 162 856</span></span>
+      <span>✉ <span data-setting="email">Lamiobsa18@gmail.com</span></span>
+      <span>⌖ <span data-setting="location">Ambo, Oromia, Ethiopia</span></span>
 
       <div class="lang">
         <button type="button" data-lang="om">🇪🇹 Afaan Oromoo</button>
@@ -46,6 +46,7 @@
         <a href="#home" data-om="Mana" data-en="Home" data-am="መነሻ">Mana</a>
         <a href="#about" data-om="Waa'ee Keenya" data-en="About Us" data-am="ስለ እኛ">Waa'ee Keenya</a>
         <a href="#services" data-om="Tajaajiloota" data-en="Services" data-am="አገልግሎቶች">Tajaajiloota</a>
+        <a href="#packages" data-om="Paakeejii" data-en="Packages" data-am="ጥቅሎች">Packages</a>
         <a href="#gallery" data-om="Suuraa" data-en="Gallery" data-am="የፎቶ ማዕከል">Suuraa</a>
         <a href="#booking" data-om="Beellama" data-en="Booking" data-am="ቦታ ማስያዝ">Beellama</a>
         <a href="#contact" data-om="Nu Qunnamaa" data-en="Contact" data-am="ያግኙን">Nu Qunnamaa</a>
@@ -169,6 +170,17 @@
       </div>
     </section>
 
+
+    <!-- PACKAGES -->
+    <section class="packages-section wrap" id="packages">
+      <p class="eyebrow" style="text-align:center">CHOOSE YOUR EXPERIENCE</p>
+      <h2 class="section-title"><span data-om="Paakeejii fi Gatii" data-en="Our Packages & Prices" data-am="ጥቅሎቻችን እና ዋጋዎች">Paakeejii fi Gatii</span></h2>
+      <div class="packages-grid" id="packagesGrid">
+        <article class="package-card"><span class="package-label">BASIC</span><h3>Basic</h3><div class="package-price">7,000 <small>ETB</small></div><p>100 Photos · 1 Video</p><a class="btn gradient" href="#booking" data-package="Basic">Book Basic</a></article>
+        <article class="package-card featured"><span class="package-label">MOST POPULAR</span><h3>Standard</h3><div class="package-price">15,000 <small>ETB</small></div><p>200 Photos · 4 Videos</p><a class="btn gradient" href="#booking" data-package="Standard">Book Standard</a></article>
+        <article class="package-card"><span class="package-label">PREMIUM</span><h3>Premium</h3><div class="package-price">25,000 <small>ETB</small></div><p>400 Photos · 10 Videos</p><a class="btn gradient" href="#booking" data-package="Premium">Book Premium</a></article>
+      </div>
+    </section>
 
     <!-- GALLERY -->
     <section class="gallery-section" id="gallery">
@@ -334,21 +346,20 @@
           </div>
 
           <div class="form-row">
-
-            <label>
-              <span data-om="Guyyaa Filatame" data-en="Preferred date" data-am="የሚፈልጉት ቀን">Guyyaa Filatame</span>
+            <label><span data-om="Paakeejii" data-en="Package" data-am="ጥቅል">Paakeejii</span>
+              <select name="package_name" id="bookingPackage" required>
+                <option value="">Choose a package</option><option value="Basic">Basic — 7,000 ETB</option><option value="Standard">Standard — 15,000 ETB</option><option value="Premium">Premium — 25,000 ETB</option>
+              </select>
+            </label>
+            <label><span data-om="Guyyaa Filatame" data-en="Preferred date" data-am="የሚፈልጉት ቀን">Guyyaa Filatame</span>
               <input name="event_date" type="date">
             </label>
-
+          </div>
+          <div class="form-row">
             <label>
               <span data-om="Bakka" data-en="Location" data-am="ቦታ">Bakka</span>
-              <input name="location"
-                placeholder="Event location"
-                data-placeholder-om="Bakka sagantichaa"
-                data-placeholder-en="Event location"
-                data-placeholder-am="የዝግጅቱ ቦታ">
+              <input name="location" placeholder="Event location" data-placeholder-om="Bakka sagantichaa" data-placeholder-en="Event location" data-placeholder-am="የዝግጅቱ ቦታ">
             </label>
-
           </div>
 
           <label>
@@ -402,9 +413,9 @@
         </h2>
 
         <p>
-          ☎ +251 947 162 856<br>
-          ✉ Lamiobsa18@gmail.com<br>
-          ⌖ Ambo, Oromia, Ethiopia
+          ☎ <span data-setting="phone">+251 947 162 856</span><br>
+          ✉ <span data-setting="email">Lamiobsa18@gmail.com</span><br>
+          ⌖ <span data-setting="location">Ambo, Oromia, Ethiopia</span>
         </p>
 
       </div>

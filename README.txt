@@ -36,3 +36,20 @@ NOT YET INCLUDED
 - No SMS/email notification or customer login/receipt delivery workflow is included in this update. A customer-facing downloadable receipt after admin approval needs a chosen delivery method (for example, email or a customer booking-status page).
 - The payment account / Telebirr details were not added because the uploaded source files do not contain confirmed payment destination details. Add only after confirming which account should be displayed.
 - Package management and income/expense reporting are not part of this update.
+
+ADMIN / PACKAGES UPGRADE (December 2026)
+1. This source is configured for Supabase project A: mzgmekjedqzamcbryzix. Keep config.js matched to that project.
+2. In that same Supabase project, open SQL Editor and run supabase_admin_upgrade.sql once. It creates packages, expenses and website_settings tables and seeds:
+   Basic: 100 photos, 1 video, 7,000 ETB
+   Standard: 200 photos, 4 videos, 15,000 ETB
+   Premium: 400 photos, 10 videos, 25,000 ETB
+3. Upload/replace all files in the source ZIP in the GitHub repository, then wait for Vercel deployment to show Ready.
+4. Hard refresh the website on mobile. Test the three package cards and booking form.
+5. Admin dashboard now includes booking/payment summary cards, gallery management, package management, customer list, income/expenses and website settings.
+
+Important notes:
+- The 200 ETB booking fee remains separate from package prices and is not deducted from them.
+- Dashboard revenue currently counts verified 200 ETB booking deposits only. It does not assume the full package price has been paid. Record operating costs in Income & Expenses.
+- Website Settings currently saves the values to Supabase; homepage text/contact fields are not yet automatically bound to every public page element.
+- Gallery shows an empty-state message when no published photos exist. Upload photos through Admin > Gallery Management.
+- Use only the public/publishable Supabase key in config.js. Never put a service-role key in website files.

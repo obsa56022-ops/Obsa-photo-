@@ -30,6 +30,19 @@ async function loadPublicContent(){
  if(error)console.error("Gallery load:",error.message);
  if(photos?.length)$("galleryGrid").innerHTML=photos.map(p=>`<img src="${safeUrl(p.image_url)}" alt="${escapeHtml(p.title||"OBSA PICTURE gallery photo")}" loading="lazy">`).join("");
 }
+async function loadPackages(){
+ const grid=$("packagesGrid"); if(!grid)return;
+ if(!db)return;
+ const {data,error}=await db.from("packages").select("*").eq("is_active",true).order("sort_order");
+ if(error){console.warn("Packages:",error.message);return;}
+ if(data?.length)grid.innerHTML=data.map(p=>`<article class="package-card ${p.name==="Standard"?"featured":""}"><span class="package-label">${escapeHtml(p.name.toUpperCase())}</span><h3>${escapeHtml(p.name)}</h3><div class="package-price">${Number(p.price_etb).toLocaleString()} <small>ETB</small></div><p>${escapeHtml(p.photo_count)} Photos · ${escapeHtml(p.video_count)} Videos</p><a class="btn gradient" href="#booking" data-package="${escapeHtml(p.name)}">Book ${escapeHtml(p.name)}</a></article>`).join("");
+ grid.querySelectorAll("[data-package]").forEach(a=>a.addEventListener("click",()=>{const sel=$("bookingPackage");if(sel)sel.value=a.dataset.package;}));
+}
+async function loadWebsiteSettings(){
+ if(!db)return;const {data}=await db.from("website_settings").select("setting_key,setting_value");
+ const values=Object.fromEntries((data||[]).map(x=>[x.setting_key,x.setting_value]));
+ document.querySelectorAll("[data-setting]").forEach(el=>{const key=el.dataset.setting;if(values[key])el.textContent=values[key];});
+}
 async function submitBooking(form){
  const status=$("bookingStatus");status.textContent="";
  if(!db){status.textContent="Website setup is not complete. Please contact OBSA.";return}
@@ -44,7 +57,7 @@ async function submitBooking(form){
  if(upload.error){status.textContent="Payment proof upload failed: "+upload.error.message;return}
  const row={
   customer_name:fd.get("customer_name"),phone:fd.get("phone"),email:fd.get("email")||null,
-  service:fd.get("service"),event_date:fd.get("event_date")||null,location:fd.get("location")||null,
+  service:fd.get("service"),package_name:fd.get("package_name"),event_date:fd.get("event_date")||null,location:fd.get("location")||null,
   message:fd.get("message")||null,status:"pending",deposit_amount:200,deposit_status:"pending",payment_proof_path:path
  };
  status.textContent="Sending booking request...";
@@ -64,3 +77,6 @@ async function submitMessage(form){
 $("bookingForm").addEventListener("submit",e=>{e.preventDefault();submitBooking(e.currentTarget)});
 $("messageForm").addEventListener("submit",e=>{e.preventDefault();submitMessage(e.currentTarget)});
 loadPublicContent();
+loadPackages();
+loadWebsiteSettings();
+document.querySelectorAll("[data-package]").forEach(a=>a.addEventListener("click",()=>{const sel=$("bookingPackage");if(sel)sel.value=a.dataset.package;}));

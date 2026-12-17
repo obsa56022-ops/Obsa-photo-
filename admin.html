@@ -36,11 +36,18 @@
 
     <button id="logoutBtn" type="button">Sign Out</button>
 
+    <div id="adminStats" class="admin-stats">
+      <div class="stat-card"><small>Total Bookings</small><strong id="statBookings">—</strong></div>
+      <div class="stat-card"><small>Total Revenue</small><strong id="statRevenue">—</strong></div>
+      <div class="stat-card"><small>Pending Payments</small><strong id="statPending">—</strong></div>
+      <div class="stat-card"><small>Approved Payments</small><strong id="statApproved">—</strong></div>
+      <div class="stat-card"><small>Rejected Payments</small><strong id="statRejected">—</strong></div>
+    </div>
     <div class="admin-nav">
-      <button class="active" data-tab="bookings">Bookings</button>
-      <button data-tab="gallery">Gallery</button>
-      <button data-tab="services">Services</button>
-      <button data-tab="messages">Messages</button>
+      <button class="active" data-tab="bookings">Bookings</button><button data-tab="gallery">Gallery Management</button>
+      <button data-tab="packages">Package Management</button><button data-tab="customers">Customer Management</button>
+      <button data-tab="finance">Income & Expenses</button><button data-tab="settings">Website Settings</button>
+      <button data-tab="services">Services</button><button data-tab="messages">Messages</button>
     </div>
   </div>
 
@@ -49,6 +56,17 @@
     <h2>Booking Requests</h2>
     <div id="bookingsList">Loading...</div>
   </div>
+
+  <!-- PACKAGES -->
+  <div id="tab-packages" class="admin-card hidden"><h2>Package Management</h2>
+    <form id="packageForm" class="admin-form-grid"><label>Package name<input name="name" required></label><label>Photo count<input name="photo_count" type="number" min="0" required></label><label>Video count<input name="video_count" type="number" min="0" required></label><label>Price (ETB)<input name="price_etb" type="number" min="0" required></label><button type="submit">Add / Update Package</button></form><p id="packageStatus"></p><div id="packagesList"></div>
+  </div>
+  <!-- CUSTOMERS -->
+  <div id="tab-customers" class="admin-card hidden"><h2>Customer Management</h2><div id="customersList">Loading...</div></div>
+  <!-- FINANCE -->
+  <div id="tab-finance" class="admin-card hidden"><h2>Income & Expenses</h2><p>Revenue is calculated from bookings with verified deposits (200 ETB booking fees). Package totals are not treated as collected revenue until you record the actual payment.</p><form id="expenseForm" class="admin-form-grid"><label>Description<input name="description" required></label><label>Amount (ETB)<input name="amount_etb" type="number" min="0" step="0.01" required></label><label>Date<input name="expense_date" type="date"></label><button type="submit">Add Expense</button></form><p id="expenseStatus"></p><div id="financeSummary"></div><div id="expensesList"></div></div>
+  <!-- WEBSITE SETTINGS -->
+  <div id="tab-settings" class="admin-card hidden"><h2>Website Settings</h2><form id="settingsForm"><label>Homepage headline<input name="headline"></label><label>Contact phone<input name="phone"></label><label>Contact email<input name="email"></label><label>Location<input name="location"></label><button type="submit">Save Settings</button><p id="settingsStatus"></p></form></div>
 
   <!-- GALLERY -->
   <div id="tab-gallery" class="admin-card hidden">

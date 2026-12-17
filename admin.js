@@ -18,7 +18,7 @@ async function showDashboard(user){
   $("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");return;
  }
  $("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminEmail").textContent=user.email||"";
- await Promise.all([loadBookings(),loadGallery(),loadServices(),loadMessages()]);
+ await Promise.all([loadBookings(),loadGallery(),loadServices(),loadMessages(),loadDashboardStats(),loadPackagesAdmin(),loadCustomers(),loadFinance(),loadSettings()]);
 }
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();if(!sb)return notice("loginStatus","Configure Supabase first.");
@@ -30,7 +30,7 @@ $("loginForm").addEventListener("submit",async e=>{
 $("logoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
- ["bookings","gallery","services","messages"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+ ["bookings","gallery","packages","customers","finance","settings","services","messages"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
 });
 async function loadBookings(){
  const {data,error}=await sb.from("bookings").select("*").order("created_at",{ascending:false}).range(0,499);
@@ -51,20 +51,20 @@ async function loadBookings(){
 window.verifyPayment=async id=>{
  if(!confirm("Have you checked the screenshot and confirmed receipt of exactly 200 ETB?"))return;
  const {error}=await sb.from("bookings").update({deposit_status:"verified"}).eq("id",id);
- if(error)alert(error.message);else await loadBookings();
+ if(error)alert(error.message);else{await loadBookings();await loadDashboardStats();}await loadDashboardStats();
 };
 window.rejectPayment=async id=>{
  if(!confirm("Reject this payment proof and cancel the booking request?"))return;
  const {error}=await sb.from("bookings").update({deposit_status:"rejected",status:"cancelled"}).eq("id",id);
- if(error)alert(error.message);else await loadBookings();
+ if(error)alert(error.message);else{await loadBookings();await loadDashboardStats();}await loadDashboardStats();
 };
 window.setBookingStatus=async(id,status)=>{
  const {error}=await sb.from("bookings").update({status}).eq("id",id);
- if(error)alert(error.message);else await loadBookings();
+ if(error)alert(error.message);else{await loadBookings();await loadDashboardStats();}await loadDashboardStats();
 };
 async function loadGallery(){
  const {data,error}=await sb.from("gallery").select("*").order("created_at",{ascending:false}).range(0,999);
- $("galleryList").innerHTML=error?esc(error.message):(data||[]).map(x=>`<p>${esc(x.title)} — <button onclick="deleteGallery('${x.id}','${esc(x.storage_path||"")}')">Delete</button></p>`).join("")||"No gallery photos yet.";
+ $("galleryList").innerHTML=error?esc(error.message):(data||[]).map(x=>`<p>${esc(x.title)} — <button onclick="deleteGallery('${x.id}','${esc(x.storage_path||"")}')">Delete</button></p>`).join("")||"<div class=\"empty-gallery\">No gallery photos yet. Upload your first professional photo above.</div>";
 }
 window.deleteGallery=async(id,path)=>{
  if(!confirm("Delete this gallery item?"))return;
@@ -104,4 +104,21 @@ async function loadMessages(){
  const {data,error}=await sb.from("messages").select("*").order("created_at",{ascending:false}).range(0,499);
  $("messagesList").innerHTML=error?esc(error.message):(data||[]).map(x=>`<div><b>${esc(x.name)}</b> (${esc(x.email||"")})<p>${esc(x.message)}</p><small>${esc(x.created_at)}</small><hr></div>`).join("");
 }
+
+async function loadDashboardStats(){
+ const {data,error}=await sb.from("bookings").select("deposit_amount,deposit_status,status").range(0,4999);if(error)return;
+ const rows=data||[],verified=rows.filter(x=>x.deposit_status==="verified"),pending=rows.filter(x=>x.deposit_status==="pending"),rejected=rows.filter(x=>x.deposit_status==="rejected");
+ $("statBookings").textContent=rows.length;$("statRevenue").textContent=verified.reduce((n,x)=>n+Number(x.deposit_amount||200),0).toLocaleString()+" ETB";$("statPending").textContent=pending.length;$("statApproved").textContent=verified.length;$("statRejected").textContent=rejected.length;
+}
+async function loadPackagesAdmin(){const {data,error}=await sb.from("packages").select("*").order("sort_order");$("packagesList").innerHTML=error?esc(error.message):(data||[]).map(x=>`<p><b>${esc(x.name)}</b> — ${x.photo_count} photos, ${x.video_count} videos — ${Number(x.price_etb).toLocaleString()} ETB — ${x.is_active?"Active":"Hidden"} <button onclick="editPackage('${x.id}')">Edit</button> <button onclick="togglePackage('${x.id}',${!x.is_active})">${x.is_active?"Hide":"Show"}</button></p>`).join("")||"No packages.";}
+window.editPackage=async id=>{const {data,error}=await sb.from("packages").select("*").eq("id",id).single();if(error)return alert(error.message);const f=$("packageForm");for(const k of ["name","photo_count","video_count","price_etb"])f.elements[k].value=data[k];f.dataset.editId=id;};
+window.togglePackage=async(id,v)=>{const {error}=await sb.from("packages").update({is_active:v}).eq("id",id);if(error)alert(error.message);else{await loadPackagesAdmin();}};
+$("packageForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),row={name:f.get("name"),photo_count:Number(f.get("photo_count")),video_count:Number(f.get("video_count")),price_etb:Number(f.get("price_etb")),is_active:true};const id=e.currentTarget.dataset.editId;const result=id?await sb.from("packages").update(row).eq("id",id):await sb.from("packages").upsert(row,{onConflict:"name"});notice("packageStatus",result.error?result.error.message:"Package saved.");if(!result.error){e.currentTarget.reset();delete e.currentTarget.dataset.editId;await loadPackagesAdmin();}};
+async function loadCustomers(){const {data,error}=await sb.from("bookings").select("customer_name,phone,email,created_at,service,package_name").order("created_at",{ascending:false}).range(0,999);$("customersList").innerHTML=error?esc(error.message):`<div class="admin-table-wrap"><table class="admin-table"><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Service</th><th>Package</th><th>Booking date</th></tr>${(data||[]).map(x=>`<tr><td>${esc(x.customer_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td>${esc(x.service)}</td><td>${esc(x.package_name||"—")}</td><td>${esc(x.created_at)}</td></tr>`).join("")}</table></div>`;}
+async function loadFinance(){const [{data:bookings,error:bErr},{data:expenses,error:eErr}]=await Promise.all([sb.from("bookings").select("deposit_amount,deposit_status"),sb.from("expenses").select("*").order("expense_date",{ascending:false})]);if(bErr||eErr){$("financeSummary").textContent=(bErr||eErr).message;return;}const income=(bookings||[]).filter(x=>x.deposit_status==="verified").reduce((n,x)=>n+Number(x.deposit_amount||200),0),cost=(expenses||[]).reduce((n,x)=>n+Number(x.amount_etb),0);$("financeSummary").innerHTML=`<h3>Verified deposit income: ${income.toLocaleString()} ETB</h3><h3>Total expenses: ${cost.toLocaleString()} ETB</h3><h3>Balance: ${(income-cost).toLocaleString()} ETB</h3>`;$("expensesList").innerHTML=(expenses||[]).map(x=>`<p>${esc(x.expense_date)} — ${esc(x.description)} — ${Number(x.amount_etb).toLocaleString()} ETB <button onclick="deleteExpense('${x.id}')">Delete</button></p>`).join("")||"No expenses recorded.";}
+$("expenseForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {error}=await sb.from("expenses").insert({description:f.get("description"),amount_etb:Number(f.get("amount_etb")),expense_date:f.get("expense_date")||new Date().toISOString().slice(0,10)});notice("expenseStatus",error?error.message:"Expense saved.");if(!error){e.currentTarget.reset();await loadFinance();}};
+window.deleteExpense=async id=>{if(!confirm("Delete this expense?"))return;const {error}=await sb.from("expenses").delete().eq("id",id);if(error)alert(error.message);else loadFinance();};
+async function loadSettings(){const {data,error}=await sb.from("website_settings").select("*");if(error)return;const vals=Object.fromEntries((data||[]).map(x=>[x.setting_key,x.setting_value]));const f=$("settingsForm");for(const k of ["headline","phone","email","location"])if(f.elements[k])f.elements[k].value=vals[k]||"";}
+$("settingsForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const rows=["headline","phone","email","location"].map(k=>({setting_key:k,setting_value:f.get(k)||"",updated_at:new Date().toISOString()}));const {error}=await sb.from("website_settings").upsert(rows,{onConflict:"setting_key"});notice("settingsStatus",error?error.message:"Website settings saved.");};
+
 sessionCheck();
