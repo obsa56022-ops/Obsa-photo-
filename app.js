@@ -43,8 +43,18 @@ async function loadWebsiteSettings(){
  const values=Object.fromEntries((data||[]).map(x=>[x.setting_key,x.setting_value]));
  document.querySelectorAll("[data-setting]").forEach(el=>{const key=el.dataset.setting;if(values[key])el.textContent=values[key];});
 }
+function showBookingReceipt(row, bookingId){
+ const date=new Date().toLocaleString();
+ const packagePrices={Basic:7000,Standard:15000,Premium:25000};
+ const price=packagePrices[row.package_name]||0;
+ const receiptHtml=`<!doctype html><html><head><meta charset="utf-8"><title>OBSA PHOTOGRAPHY Receipt</title><style>body{font-family:Arial,sans-serif;background:#f3f4f6;padding:24px;color:#111}.receipt{max-width:680px;margin:auto;background:white;padding:32px;border:2px solid #111;border-radius:16px}.brand{text-align:center;color:#b5122b;font-size:28px;font-weight:bold}.muted{color:#555}.line{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:10px 0;gap:15px}.thanks{text-align:center;margin-top:28px;font-weight:bold;line-height:1.7}.sign{text-align:right;margin-top:30px;font-style:italic;font-weight:bold}.stamp{margin-top:18px;padding:12px;background:#fff4df;border-radius:8px}</style></head><body><main class="receipt"><div class="brand">OBSA PHOTOGRAPHY</div><p style="text-align:center">BOOKING RECEIPT</p><div class="line"><b>Customer Name</b><span>${escapeHtml(row.customer_name)}</span></div><div class="line"><b>Booking ID</b><span>${escapeHtml(bookingId)}</span></div><div class="line"><b>Package</b><span>${escapeHtml(row.package_name)} — ${price.toLocaleString()} ETB</span></div><div class="line"><b>Booking Fee</b><span>200 ETB</span></div><div class="line"><b>Payment Method</b><span>${escapeHtml(row.payment_method)}</span></div><div class="line"><b>Booking Date</b><span>${escapeHtml(date)}</span></div><div class="stamp">Status: <b>Pending payment verification</b><br>This receipt confirms that your booking request was submitted. It is not proof that payment has been verified or that the booking is confirmed.</div><div class="thanks">WAAN NU FILATTANIIF GUDDAA GALATOOMAA<br>OBSA PICTURE FILAANOO KESSAAN YEROO HUNDUMAA<br>OBSA PHOTOGRAPHY</div><div class="sign">Signature: obsa lami</div><p class="muted" style="text-align:center">Thank you for choosing OBSA PHOTOGRAPHY.</p><button onclick="window.print()">Print / Save as PDF</button></main></body></html>`;
+ const box=$("bookingReceipt");
+ box.hidden=false;
+ box.innerHTML=`<h3>Booking request submitted successfully!</h3><p>Your Booking ID: <strong>${escapeHtml(bookingId)}</strong></p><p>Your receipt is ready. Tap below to open and save it as PDF.</p><button type="button" class="btn gradient" id="openReceiptBtn">View / Download Receipt</button>`;
+ $("openReceiptBtn").addEventListener("click",()=>{const blob=new Blob([receiptHtml],{type:"text/html"});const url=URL.createObjectURL(blob);const w=window.open(url,"_blank");if(!w){const a=document.createElement("a");a.href=url;a.download=`OBSA-Receipt-${bookingId}.html`;a.click();}setTimeout(()=>URL.revokeObjectURL(url),60000);});
+}
 async function submitBooking(form){
- const status=$("bookingStatus");status.textContent="";
+ const status=$("bookingStatus");status.textContent="";$("bookingReceipt").hidden=true;
  if(!db){status.textContent="Website setup is not complete. Please contact OBSA.";return}
  const fd=new FormData(form),proof=fd.get("payment_proof");
  if(!(proof instanceof File)||!proof.size){status.textContent="Please upload your 200 ETB payment screenshot.";return}
@@ -55,17 +65,15 @@ async function submitBooking(form){
  const path=`pending/${crypto.randomUUID()}-${safeName}`;
  const upload=await db.storage.from("payment-proofs").upload(path,proof,{upsert:false,contentType:proof.type});
  if(upload.error){status.textContent="Payment proof upload failed: "+upload.error.message;return}
- const row={
-  customer_name:fd.get("customer_name"),phone:fd.get("phone"),email:fd.get("email")||null,
-  service:fd.get("service"),package_name:fd.get("package_name"),event_date:fd.get("event_date")||null,location:fd.get("location")||null,
-  message:fd.get("message")||null,status:"pending",deposit_amount:200,deposit_status:"pending",payment_proof_path:path
- };
- status.textContent="Sending booking request...";
- const {error}=await db.from("bookings").insert(row);
+ const row={customer_name:fd.get("customer_name"),phone:fd.get("phone"),email:fd.get("email")||null,service:fd.get("service"),package_name:fd.get("package_name"),event_date:fd.get("event_date")||null,location:fd.get("location")||null,message:fd.get("message")||null,payment_method:fd.get("payment_method"),status:"pending",deposit_amount:200,deposit_status:"pending",payment_proof_path:path};
+ status.textContent="Submitting booking...";
+ const {data,error}=await db.from("bookings").insert(row).select("id").single();
  if(error){await db.storage.from("payment-proofs").remove([path]);status.textContent="Booking could not be submitted: "+error.message;return}
  form.reset();
- status.textContent="Your booking request and payment proof have been submitted. It is pending admin verification. Your booking is not confirmed until OBSA approves the payment.";
+ status.textContent="Booking submitted. Admin must verify your payment before confirming it.";
+ showBookingReceipt(row,data?.id||"OBSA-"+Date.now());
 }
+
 async function submitMessage(form){
  const status=$("messageStatus");status.textContent="";
  if(!db){status.textContent="Website setup is not complete. Please contact OBSA.";return}

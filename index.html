@@ -371,6 +371,25 @@
               data-placeholder-am="ስለ ዝግጅትዎ ተጨማሪ ይንገሩን"></textarea>
           </label>
 
+          <div class="form-row">
+            <label><span data-om="Mala Kaffaltii" data-en="Payment method" data-am="የክፍያ ዘዴ">Mala Kaffaltii</span>
+              <select name="payment_method" id="paymentMethod" required>
+                <option value="">Mala kaffaltii filadhaa</option>
+                <option value="Telebirr">Telebirr</option>
+                <option value="CBE">CBE</option>
+                <option value="Awash Bank">Awash Bank</option>
+              </select>
+            </label>
+          </div>
+          <div class="deposit-notice" id="paymentAccountInfo">
+            <h3>Payment account — OBSA LAMI</h3>
+            <p>Telebirr: <strong>0947162856</strong></p>
+            <p>CBE: <strong>1000499981604</strong></p>
+            <p>Awash Bank: <strong>01320964029400</strong></p>
+            <p>Account name: <strong>OBSA LAMI</strong></p>
+            <p>Pay the 200 ETB booking fee to one of these accounts, then upload your payment screenshot.</p>
+          </div>
+
           <div class="deposit-notice">
             <h3 data-om="Kaffaltii Beellamaa Dirqamaa" data-en="Required Booking Deposit" data-am="አስፈላጊ የቦታ ማስያዣ ክፍያ">Kaffaltii Beellamaa Dirqamaa</h3>
             <p data-om="Beellama galmeessuuf 200 ETB dursee kaffalaa. Kaffaltiin kun kaffaltii beellamaa addaa dha; gatii package irraa hin hir'atu. Ragaa kaffaltii asitti olkaa'aa." data-en="Pay 200 ETB before submitting your booking. This is a separate, non-refundable booking fee and is not deducted from your package price. Upload your payment proof below." data-am="ቦታ ለማስያዝ በቅድሚያ 200 ETB ይክፈሉ። ይህ የተለየ የቦታ ማስያዣ ክፍያ ነው፤ ከፓኬጅ ዋጋ አይቀነስም። የክፍያ ማረጋገጫዎን ከታች ይጫኑ።">Beellama galmeessuuf 200 ETB dursee kaffalaa. Kaffaltiin kun kaffaltii beellamaa addaa dha; gatii package irraa hin hir'atu. Ragaa kaffaltii asitti olkaa'aa.</p>
@@ -385,6 +404,7 @@
           </button>
 
           <p id="bookingStatus" class="form-status"></p>
+          <div id="bookingReceipt" class="deposit-notice" hidden aria-live="polite"></div>
 
         </form>
       </div>
