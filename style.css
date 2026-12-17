@@ -1123,3 +1123,266 @@ body {
     scroll-behavior: auto !important;
   }
   }
+/* =================================
+   OBSA PREMIUM ANIMATION SYSTEM
+================================= */
+
+:root {
+  --obsa-gradient: linear-gradient(
+    120deg,
+    #ff1010,
+    #ffc928,
+    #00d66b,
+    #087cff,
+    #ff1010
+  );
+}
+
+/* Smooth page appearance */
+body {
+  animation: pageAppear 1.2s ease both;
+}
+
+@keyframes pageAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Animated hero background */
+.hero {
+  background-size: 110% auto;
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { background-size: 100% auto; }
+  to { background-size: 115% auto; }
+}
+
+/* Animated gradient text */
+.brand b,
+.hero h1 em,
+.script,
+.eyebrow {
+  background: var(--obsa-gradient);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 7s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Gradient buttons */
+.btn.gradient {
+  background: var(--obsa-gradient);
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 10px 30px #087cff55;
+}
+
+/* Service cards */
+.service-card,
+.package-card {
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.service-card:hover,
+.package-card:hover {
+  transform: translateY(-12px) scale(1.035);
+  box-shadow:
+    0 0 15px #ff101055,
+    0 0 30px #087cff33;
+}
+
+/* Gallery image animation */
+.gallery-grid img {
+  transition: transform .6s ease, filter .6s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.07) rotate(1deg);
+  filter: brightness(1.15);
+}
+
+/* Animated booking border */
+.form-card {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    var(--obsa-gradient) border-box;
+  background-size: auto, 300% 300%;
+  animation: borderGlow 7s linear infinite;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0 0, 0% 50%; }
+  100% { background-position: 0 0, 100% 50%; }
+}
+
+/* Floating brand icon */
+.brand-icon {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered cards */
+.reveal:nth-child(2) { transition-delay: .12s; }
+.reveal:nth-child(3) { transition-delay: .24s; }
+.reveal:nth-child(4) { transition-delay: .36s; }
+
+/* Menu animation */
+.nav nav a {
+  transition: color .3s, transform .3s;
+}
+
+.nav nav a:hover {
+  color: #ffc928;
+  transform: translateY(-3px);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  }
+/* ===== OBSA SMOOTH MICRO INTERACTIONS ===== */
+
+@media (hover: hover) and (pointer: fine) {
+
+/* Buttons */
+.btn,
+button {
+transition: transform .22s ease,
+box-shadow .22s ease,
+background .22s ease;
+}
+
+.btn:hover,
+button:hover {
+transform: translateY(-3px);
+box-shadow: 0 9px 22px rgba(244,196,0,.20);
+}
+
+.btn:active,
+button:active {
+transform: scale(.97);
+}
+
+/* Navigation */
+.nav nav a {
+transition: color .2s ease;
+position: relative;
+}
+
+.nav nav a::after {
+content: "";
+position: absolute;
+width: 0;
+height: 2px;
+left: 0;
+bottom: -5px;
+background: linear-gradient(90deg,#f4c400,#164bba,#e63946);
+transition: width .25s ease;
+}
+
+.nav nav a:hover::after {
+width: 100%;
+}
+
+/* Service and Package Cards */
+.service-card,
+.package-card,
+.stat-card,
+.admin-card {
+transition: transform .28s ease,
+box-shadow .28s ease,
+border-color .28s ease;
+}
+
+.service-card:hover,
+.package-card:hover,
+.stat-card:hover,
+.admin-card:hover {
+transform: translateY(-7px);
+box-shadow: 0 14px 30px rgba(0,0,0,.25);
+border-color: #f4c400;
+}
+
+/* Gallery Images */
+.gallery-grid img {
+transition: transform .4s ease,
+filter .4s ease;
+}
+
+.gallery-grid img:hover {
+transform: scale(1.045);
+filter: brightness(1.08);
+}
+
+/* Form Inputs */
+input, select, textarea {
+transition: border-color .2s ease,
+box-shadow .2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+border-color: #164bba;
+box-shadow: 0 0 0 3px rgba(22,75,186,.15);
+}
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+outline: 2px solid #f4c400;
+outline-offset: 3px;
+}
+
+/* Mobile and reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: .01ms !important;
+transition-duration: .01ms !important;
+scroll-behavior: auto !important;
+}
+      }
