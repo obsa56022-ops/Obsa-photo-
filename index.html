@@ -381,14 +381,28 @@
               </select>
             </label>
           </div>
-          <div class="deposit-notice" id="paymentAccountInfo">
-            <h3>Payment account — OBSA LAMI</h3>
-            <p>Telebirr: <strong>0947162856</strong></p>
-            <p>CBE: <strong>1000499981604</strong></p>
-            <p>Awash Bank: <strong>01320964029400</strong></p>
-            <p>Account name: <strong>OBSA LAMI</strong></p>
-            <p>Pay the 200 ETB booking fee to one of these accounts, then upload your payment screenshot.</p>
-          </div>
+          <div class="deposit-notice payment-box" id="paymentAccountInfo">
+  <h3>✨ Payment Account — OBSA LAMI</h3>
+
+  <div class="account-row">
+    <span>Telebirr: <strong>0947162856</strong></span>
+    <button type="button" onclick="copyAccount('0947162856',this)">Copy</button>
+  </div>
+
+  <div class="account-row">
+    <span>CBE: <strong>1000499981604</strong></span>
+    <button type="button" onclick="copyAccount('1000499981604',this)">Copy</button>
+  </div>
+
+  <div class="account-row">
+    <span>Awash Bank: <strong>01320964029400</strong></span>
+    <button type="button" onclick="copyAccount('01320964029400',this)">Copy</button>
+  </div>
+
+  <p>Account name: <strong>OBSA LAMI</strong></p>
+  <small>Pay 200 ETB booking fee and upload your payment screenshot.</small>
+  <p id="copyStatus"></p>
+  </div>
 
           <div class="deposit-notice">
             <h3 data-om="Kaffaltii Beellamaa Dirqamaa" data-en="Required Booking Deposit" data-am="አስፈላጊ የቦታ ማስያዣ ክፍያ">Kaffaltii Beellamaa Dirqamaa</h3>
