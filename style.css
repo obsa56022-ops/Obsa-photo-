@@ -1555,3 +1555,111 @@ textarea:focus-visible {
     transform: none;
   }
 }
+/* =================================
+   OBSA PHOTOGRAPHY
+   BLACK + RED + BLUE THEME
+================================= */
+
+:root {
+  --red: #e63946;
+  --gold: #164bba;
+  --green: #164bba;
+  --blue: #164bba;
+
+  --dark: #05070d;
+  --card: #101522;
+  --white: #ffffff;
+  --muted: #b9bac2;
+  --border: rgba(255,255,255,.13);
+
+  --gradient: linear-gradient(
+    110deg,
+    #164bba,
+    #ffffff,
+    #e63946
+  );
+
+  --neon-gradient: linear-gradient(
+    120deg,
+    #164bba,
+    #e63946
+  );
+}
+
+/* Main backgrounds */
+body,
+.packages-section,
+.booking-section,
+.admin-page {
+  background-color: #05070d;
+}
+
+/* Cards */
+.form-card,
+.package-card,
+.service-card,
+.admin-card,
+.stat-card,
+.services-panel {
+  background-color: #101522;
+}
+
+/* Buttons */
+.btn.gradient,
+.account-row button,
+.form-card input[type="file"]::file-selector-button {
+  background: linear-gradient(110deg,#164bba,#e63946);
+  color: #ffffff;
+}
+
+/* Headings */
+.section-title em,
+.hero h1 em,
+.about em,
+.booking-layout em,
+.contact em,
+.package-price {
+  background: linear-gradient(110deg,#164bba,#e63946);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Borders */
+.form-card,
+.package-card.featured,
+.services-panel,
+.payment-box,
+.deposit-notice {
+  border-color: rgba(22,75,186,.65);
+}
+
+/* Hover effects */
+.service-card:hover,
+.package-card:hover,
+.stat-card:hover,
+.gallery-grid img:hover {
+  border-color: #e63946;
+  box-shadow: 0 0 20px #164bba55;
+}
+
+/* Active language */
+.lang button.active {
+  background: linear-gradient(110deg,#164bba,#e63946);
+}
+
+/* Focus */
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  border-color: #164bba;
+  box-shadow: 0 0 12px #164bba66;
+}
+
+/* Mobile performance */
+@media(prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
