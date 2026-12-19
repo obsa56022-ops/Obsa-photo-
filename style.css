@@ -1789,3 +1789,132 @@ body,
     transform: scale(.97);
   }
 }
+/* =====================================
+OBSA PHOTOGRAPHY INTRO SCREEN
+===================================== */
+
+#obsaSplash {
+position: fixed;
+inset: 0;
+z-index: 999999;
+width: 100%;
+height: 100vh;
+height: 100dvh;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background: #030205;
+text-align: center;
+
+opacity: 1;
+visibility: visible;
+
+transition:
+opacity .7s ease,
+visibility .7s ease;
+}
+
+#obsaSplash.hide {
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+}
+
+.splash-content {
+width: 92%;
+max-width: 500px;
+animation: obsaIntro .9s ease both;
+}
+
+.splash-content img {
+display: block;
+width: min(88vw, 430px);
+height: auto;
+max-height: 180px;
+object-fit: contain;
+margin: 0 auto 22px;
+}
+
+.splash-content p {
+color: #c7bfd4;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 3px;
+line-height: 1.8;
+margin: 0;
+}
+
+.splash-loader {
+width: 190px;
+max-width: 65%;
+height: 3px;
+margin: 75px auto 0;
+
+background: #29232f;
+border-radius: 10px;
+overflow: hidden;
+}
+
+.splash-loader span {
+display: block;
+width: 0;
+height: 100%;
+
+background: linear-gradient(
+90deg,
+#f5c542,
+#ffffff,
+#b78bff,
+#7135c9
+);
+
+animation: obsaLoading 2.2s ease forwards;
+}
+
+@keyframes obsaLoading {
+from {
+width: 0;
+}
+
+to {
+width: 100%;
+}
+}
+
+@keyframes obsaIntro {
+from {
+opacity: 0;
+transform: translateY(20px) scale(.96);
+}
+
+to {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+
+@media(max-width: 480px) {
+.splash-content img {
+width: 90vw;
+}
+
+.splash-content p {
+font-size: 9px;
+letter-spacing: 2px;
+}
+
+.splash-loader {
+margin-top: 60px;
+}
+}
+
+@media(prefers-reduced-motion: reduce) {
+#obsaSplash,
+.splash-content,
+.splash-loader span {
+animation: none;
+transition: none;
+}
+}
