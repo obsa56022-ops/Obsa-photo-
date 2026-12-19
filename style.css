@@ -1663,3 +1663,129 @@ body,
     transition: none !important;
   }
 }
+/* PREMIUM PACKAGE ANIMATION */
+
+.package-card {
+  position: relative;
+  overflow: hidden;
+  animation: packageAppear .8s ease both;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.package-card:nth-child(1) {
+  animation-delay: .1s;
+}
+
+.package-card:nth-child(2) {
+  animation-delay: .3s;
+}
+
+.package-card:nth-child(3) {
+  animation-delay: .5s;
+}
+
+.package-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.12),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: .7s;
+}
+
+.package-card:hover::before {
+  left: 150%;
+}
+
+.package-card:hover {
+  transform: translateY(-12px) scale(1.025);
+  border-color: #b78bff;
+  box-shadow:
+    0 0 20px #b78bff66,
+    0 15px 35px #0009;
+}
+
+.package-card.featured {
+  animation: featuredGlow 3s ease-in-out infinite;
+}
+
+@keyframes packageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes featuredGlow {
+  0%,100% {
+    box-shadow: 0 0 12px #9b5cff33;
+  }
+  50% {
+    box-shadow: 0 0 28px #9b5cff88;
+  }
+}/* PREMIUM BUTTON EFFECT */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: .35s ease;
+  animation: buttonPulse 3s infinite;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: rgba(255,255,255,.3);
+  transform: skewX(-25deg);
+  transition: .6s;
+}
+
+.btn:hover::before {
+  left: 150%;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 0 25px #b78bff99;
+}
+
+.btn:active {
+  transform: scale(.94);
+}
+
+@keyframes buttonPulse {
+  0%,100% {
+    box-shadow: 0 0 10px #9b5cff44;
+  }
+  50% {
+    box-shadow: 0 0 20px #b78bff88;
+  }
+}@media(max-width:700px) {
+  .package-card {
+    animation: packageAppear .8s ease both;
+  }
+
+  .package-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .package-card:active {
+    transform: scale(.97);
+  }
+}
