@@ -2159,3 +2159,325 @@ transition: none;
 @keyframes splashLoading {
   to { width: 100%; }
 }
+/* ==========================================
+OBSA PHOTOGRAPHY — LUXURY BLACK & GOLD
+PROFESSIONAL DESIGN UPGRADE
+========================================== */
+
+:root {
+--red: #b08d45;
+--gold: #d4af37;
+--green: #d4af37;
+--blue: #a88746;
+
+--dark: #080808;
+--card: #141414;
+--white: #ffffff;
+--muted: #c4c0b8;
+--border: rgba(212,175,55,.22);
+
+--gradient: linear-gradient(
+110deg,
+#8f6b20,
+#f7e7a1,
+#d4af37,
+#fff0b3
+);
+
+--neon-gradient: linear-gradient(
+120deg,
+#8f6b20,
+#d4af37,
+#f7e7a1
+);
+}
+
+/* GLOBAL */
+body {
+background: #080808;
+color: #fff;
+}
+
+::selection {
+background: #d4af37;
+color: #080808;
+}
+
+/* HEADER */
+.topbar {
+background: #050505;
+border-bottom: 1px solid #d4af3733;
+}
+
+.header {
+background: rgba(5,5,5,.94);
+border-bottom: 1px solid #d4af3733;
+}
+
+.brand b,
+.nav nav a:hover {
+color: #d4af37;
+}
+
+.brand-icon {
+border-color: #d4af37;
+background: linear-gradient(145deg,#252016,#080808);
+box-shadow: 0 0 18px #d4af3733;
+}
+
+.lang button:hover,
+.lang button.active {
+background: linear-gradient(110deg,#8f6b20,#d4af37);
+color: #080808;
+box-shadow: 0 0 15px #d4af3744;
+}
+
+/* HERO */
+.hero::before {
+background:
+radial-gradient(circle at 0% 50%,#d4af371c,transparent 40%),
+radial-gradient(circle at 100% 50%,#d4af3710,transparent 40%);
+}
+
+.script,
+.hero h1 em,
+.section-title em,
+.about em,
+.booking-layout em,
+.contact em,
+.package-price {
+background: var(--gradient);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+
+.hero h2 {
+color: #e8d7a4;
+}
+
+/* BUTTONS */
+.btn.gradient,
+.gold,
+.small {
+background: linear-gradient(110deg,#8f6b20,#d4af37,#f7e7a1);
+color: #080808;
+box-shadow: 0 5px 20px #d4af3733;
+}
+
+.btn.gradient:hover,
+.gold:hover,
+.small:hover {
+box-shadow: 0 8px 28px #d4af3766;
+}
+
+.menu-btn {
+background: linear-gradient(110deg,#8f6b20,#d4af37);
+color: #080808;
+}
+
+/* SERVICES */
+.services-panel {
+background: linear-gradient(145deg,#171717,#0b0b0b);
+border: 1px solid #d4af3755;
+}
+
+.service-card {
+background: linear-gradient(145deg,#1b1b1b,#0b0b0b);
+border: 1px solid #ffffff16;
+border-bottom: 3px solid #d4af37;
+}
+
+.service-card:hover {
+border-color: #d4af37;
+box-shadow: 0 8px 25px #d4af3722;
+}
+
+/* PACKAGES */
+.packages-section {
+background:
+radial-gradient(circle at 10% 20%,#d4af3710,transparent 35%),
+#080808;
+}
+
+.package-card {
+background: linear-gradient(145deg,#191919,#0b0b0b);
+border: 1px solid #ffffff20;
+}
+
+.package-card:hover {
+border-color: #d4af37;
+box-shadow: 0 15px 35px #d4af3722;
+}
+
+.package-card.featured {
+background:
+linear-gradient(145deg,#191919,#0b0b0b) padding-box,
+linear-gradient(120deg,#8f6b20,#d4af37,#f7e7a1) border-box;
+border: 2px solid transparent;
+box-shadow: 0 0 25px #d4af3722;
+}
+
+.package-label,
+.eyebrow {
+color: #d4af37;
+}
+
+/* GALLERY */
+.gallery-section {
+background: linear-gradient(120deg,#101010,#080808);
+}
+
+.gallery-grid img {
+border: 1px solid #ffffff20;
+}
+
+.gallery-grid img:hover {
+border-color: #d4af37;
+box-shadow: 0 8px 25px #d4af3733;
+}
+
+/* ABOUT */
+.about-mark {
+background:
+radial-gradient(circle,#211c11,#080808) padding-box,
+linear-gradient(110deg,#8f6b20,#d4af37,#f7e7a1) border-box;
+border: 1px solid transparent;
+box-shadow: 0 0 25px #d4af3722;
+}
+
+.about-mark em {
+color: #d4af37;
+}
+
+/* BOOKING */
+.booking-section {
+background:
+radial-gradient(circle at 0% 30%,#d4af3710,transparent 38%),
+#080808;
+}
+
+.form-card {
+background:
+linear-gradient(145deg,#101010,#191919) padding-box,
+linear-gradient(110deg,#8f6b20,#d4af37,#f7e7a1) border-box;
+box-shadow: 0 15px 45px #000;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+background: #0b0b0b;
+border: 1px solid #ffffff25;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+border-color: #d4af37;
+box-shadow: 0 0 12px #d4af3733;
+}
+
+/* PAYMENT */
+.payment-box,
+.deposit-notice {
+background:
+linear-gradient(145deg,#191919,#0b0b0b) padding-box,
+linear-gradient(110deg,#8f6b20,#d4af37) border-box;
+}
+
+.payment-box h3,
+.deposit-notice h3 {
+color: #d4af37;
+}
+
+.account-row button,
+.form-card input[type="file"]::file-selector-button {
+background: linear-gradient(110deg,#8f6b20,#d4af37,#f7e7a1);
+color: #080808;
+}
+
+/* CONTACT AND FOOTER */
+footer {
+background: #030303;
+border-top: 1px solid #d4af3744;
+}
+
+.admin-link,
+#copyStatus,
+.form-status {
+color: #d4af37;
+}
+
+/* ADMIN DASHBOARD */
+.admin-page {
+background:
+radial-gradient(circle at top left,#d4af3715,transparent 35%),
+#080808;
+}
+
+.admin-card,
+.stat-card {
+background: linear-gradient(145deg,#191919,#090909);
+border: 1px solid #ffffff20;
+}
+
+.admin-card button,
+.admin-nav button.active {
+background: linear-gradient(110deg,#8f6b20,#d4af37,#f7e7a1);
+color: #080808;
+}
+
+.admin-table th {
+color: #d4af37;
+}
+
+.stat-card:hover {
+border-color: #d4af37;
+box-shadow: 0 8px 25px #d4af3722;
+}
+
+/* SPLASH SCREEN */
+#obsaSplash {
+background: #030303;
+}
+
+.splash-content p {
+color: #d4af37;
+}
+
+.splash-loader {
+background: #29251b;
+}
+
+.splash-loader span {
+background: linear-gradient(90deg,#8f6b20,#d4af37,#f7e7a1);
+}
+
+/* PREMIUM HOVER */
+.service-card,
+.package-card,
+.stat-card,
+.gallery-grid img,
+.btn {
+transition: all .35s ease;
+}
+
+/* ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+outline: 2px solid #d4af37;
+outline-offset: 3px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+*,
+*::before,
+*::after {
+animation: none !important;
+transition: none !important;
+}
+}
