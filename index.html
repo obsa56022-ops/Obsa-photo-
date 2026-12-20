@@ -529,22 +529,31 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
-
-  <!-- OBSA PHOTOGRAPHY SPLASH SCREEN -->
+<!-- OBSA PHOTOGRAPHY INTRO -->
 <div id="obsaSplash">
   <div class="splash-content">
-<img src="obsa-logo.png"
-     alt="OBSA PHOTOGRAPHY Logo">
-
+    <img src="obsa-logo.png" alt="OBSA PHOTOGRAPHY">
     <p>PROFESSIONAL PHOTOGRAPHY & VIDEOGRAPHY</p>
-
-    <div class="splash-loader">
-      <span></span>
-    </div>
-
+    <div class="splash-loader"><span></span></div>
   </div>
 </div>
 
+<script>
+(function () {
+  const splash = document.getElementById("obsaSplash");
+
+  if (!splash) return;
+
+  setTimeout(function () {
+    splash.classList.add("hide");
+
+    setTimeout(function () {
+      splash.remove();
+    }, 700);
+
+  }, 4000);
+})();
+</script>
 <script>
 window.addEventListener("load", function () {
   const splash = document.getElementById("obsaSplash");
