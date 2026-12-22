@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+9@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
 
 /* =====================================
    OBSA PHOTOGRAPHY — PREMIUM THEME
@@ -917,5 +917,42 @@ textarea:focus-visible {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+/* Smooth card animation */
+.service-card,
+.category-card,
+.package-card,
+.pricing-card {
+  animation: cardFloat 4s ease-in-out infinite;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Cards move slightly */
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Hover effect */
+.service-card:hover,
+.category-card:hover,
+.package-card:hover,
+.pricing-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(37, 139, 255, 0.25);
+}
+
+/* Mobile friendly */
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .category-card,
+  .package-card,
+  .pricing-card {
+    animation: none;
   }
 }
