@@ -1,4 +1,4 @@
-9@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
 
 /* =====================================
    OBSA PHOTOGRAPHY — PREMIUM THEME
@@ -1182,4 +1182,49 @@ html {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+/* OBSA DARK THEME COLOR FIX */
+
+body {
+  background: #05070d !important;
+  color: #f5f7ff !important;
+}
+
+.services-panel,
+.packages-section,
+.about,
+.booking-section,
+.contact {
+  background: #05070d !important;
+  color: #f5f7ff !important;
+}
+
+.section-title,
+.packages-section h2,
+.service-card h3,
+.package-card h3,
+.package-card p,
+.package-label,
+.eyebrow {
+  color: #f5f7ff !important;
+}
+
+.service-card,
+.package-card {
+  background: #111b2d !important;
+  color: #f5f7ff !important;
+  border: 1px solid rgba(37,139,255,.3) !important;
+}
+
+.package-price {
+  color: #258bff !important;
+}
+
+.package-price small {
+  color: #e63946 !important;
+}
+
+.package-card.featured {
+  border: 2px solid #258bff !important;
+  box-shadow: 0 0 20px rgba(37,139,255,.2);
 }
