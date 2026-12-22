@@ -1011,3 +1011,175 @@ textarea:focus-visible {
   scale: 1.03;
   transition: scale 0.3s ease;
 }
+/* =================================
+   OBSA PHOTOGRAPHY PREMIUM EFFECTS
+   BLACK + BLUE + RED
+================================= */
+
+/* 1. Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Premium Glass Cards */
+.service-card,
+.package-card,
+.form-card {
+  background: rgba(17, 27, 45, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(37, 139, 255, 0.2);
+  border-radius: 18px;
+  transition: all 0.4s ease;
+}
+
+/* 3. Blue and Red Glow */
+.service-card:hover,
+.package-card:hover {
+  transform: translateY(-7px);
+  border-color: #258bff;
+  box-shadow:
+    0 0 15px rgba(37, 139, 255, 0.25),
+    0 0 25px rgba(230, 57, 70, 0.15);
+}
+
+/* 4. Premium Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  border-radius: 10px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 139, 255, 0.35);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* 5. Button Shine Effect */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,0.25),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.btn:hover::before {
+  left: 130%;
+}
+
+/* 6. Gallery Image Zoom */
+.gallery-grid img {
+  transition: transform 0.6s ease, filter 0.5s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+
+/* 7. Image Rounded Corners */
+.gallery-grid img {
+  border-radius: 14px;
+}
+
+/* 8. Premium Section Titles */
+.section-title {
+  position: relative;
+  text-align: center;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 3px;
+  margin: 12px auto;
+  background: linear-gradient(90deg, #258bff, #e63946);
+  border-radius: 10px;
+}
+
+/* 9. Navigation Hover */
+.header nav a {
+  transition: color 0.3s ease;
+}
+
+.header nav a:hover {
+  color: #258bff;
+}
+
+/* 10. Beautiful Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05070d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#258bff, #e63946);
+  border-radius: 10px;
+}
+
+/* 11. Form Focus Effects */
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  outline: none;
+  border-color: #258bff;
+  box-shadow: 0 0 12px rgba(37, 139, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* 12. Featured Package */
+.package-card.featured {
+  border: 1px solid #258bff;
+  box-shadow: 0 0 20px rgba(37, 139, 255, 0.15);
+}
+
+/* 13. Selection Color */
+::selection {
+  background: #258bff;
+  color: white;
+}
+
+/* 14. Mobile Optimization */
+@media (max-width: 768px) {
+  .service-card,
+  .package-card {
+    border-radius: 14px;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .gallery-grid img:hover {
+    transform: none;
+  }
+}
+
+/* 15. Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
