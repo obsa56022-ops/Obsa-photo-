@@ -956,3 +956,58 @@ textarea:focus-visible {
     animation: none;
   }
 }
+<style>
+/* OBSA CARD MOVEMENT */
+
+.service-card,
+.package-card {
+  animation: obsaFloat 3s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+/* Cards move at different times */
+.service-card:nth-child(2),
+.package-card:nth-child(2) {
+  animation-delay: 0.4s !important;
+}
+
+.service-card:nth-child(3),
+.package-card:nth-child(3) {
+  animation-delay: 0.8s !important;
+}
+
+.service-card:nth-child(4),
+.package-card:nth-child(4) {
+  animation-delay: 1.2s !important;
+}
+
+.service-card:nth-child(5) {
+  animation-delay: 0.6s !important;
+}
+
+.service-card:nth-child(6) {
+  animation-delay: 1s !important;
+}
+
+.service-card:nth-child(7) {
+  animation-delay: 1.4s !important;
+}
+
+.service-card:nth-child(8) {
+  animation-delay: 1.8s !important;
+}
+
+@keyframes obsaFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.service-card:hover,
+.package-card:hover {
+  scale: 1.03;
+  transition: scale 0.3s ease;
+}
