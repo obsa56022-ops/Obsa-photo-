@@ -1228,3 +1228,60 @@ body {
   border: 2px solid #258bff !important;
   box-shadow: 0 0 20px rgba(37,139,255,.2);
 }
+/* OBSA CONTACT LINKS */
+
+.contact-links {
+  display: grid;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #111b2d;
+  border: 1px solid rgba(37,139,255,.25);
+  border-radius: 14px;
+  text-decoration: none;
+  color: #fff;
+  transition: .3s ease;
+}
+
+.contact-link:hover {
+  transform: translateX(6px);
+  border-color: #258bff;
+  box-shadow: 0 5px 20px rgba(37,139,255,.2);
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  font-size: 22px;
+  background: linear-gradient(135deg,#164bba,#258bff,#e63946);
+}
+
+.contact-link small {
+  display: block;
+  color: #258bff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.contact-link strong {
+  color: #fff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:480px) {
+  .contact-link {
+    padding: 13px;
+  }
+}
