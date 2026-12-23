@@ -290,51 +290,73 @@ async function loadWebsiteSettings() {
 }
 
 
-/* 8. COPY PAYMENT ACCOUNT */
+/* 8. COPY PAYMENT ACCOUNT — IMPROVED */
 
 window.copyAccount = async function(number, button) {
-  const status = $("copyStatus");
-  const originalText = button.textContent;
+  const status = document.getElementById("copyStatus");
+  const originalText = button
+    ? button.textContent
+    : "Copy";
+
+  const accountNumber = String(number || "").trim();
+
+  if (!accountNumber) {
+    if (status) status.textContent = "Account number not found.";
+    return;
+  }
 
   try {
+    let copied = false;
+
     if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(number);
-    } else {
+      await navigator.clipboard.writeText(accountNumber);
+      copied = true;
+    }
+
+    if (!copied) {
       const input = document.createElement("textarea");
 
-      input.value = number;
+      input.value = accountNumber;
+      input.setAttribute("readonly", "");
       input.style.position = "fixed";
-      input.style.opacity = "0";
+      input.style.left = "-9999px";
 
       document.body.appendChild(input);
       input.focus();
       input.select();
+      input.setSelectionRange(0, input.value.length);
 
-      const copied = document.execCommand("copy");
+      copied = document.execCommand("copy");
       input.remove();
-
-      if (!copied) throw new Error("Copy failed");
     }
 
-    button.textContent = "Copied ✓";
+    if (!copied) {
+      throw new Error("Copy was not successful.");
+    }
+
+    if (button) button.textContent = "Copied ✓";
 
     if (status) {
       status.textContent = "Account number copied successfully!";
     }
+
   } catch (error) {
-    console.error("Copy error:", error);
-    button.textContent = "Copy failed";
+    console.error("Copy account error:", error);
+
+    if (button) button.textContent = "Copy failed";
 
     if (status) {
-      status.textContent = "Please copy the account number manually.";
+      status.textContent =
+        "Copy failed. Please select and copy the number manually.";
     }
   }
 
-  setTimeout(() => {
-    button.textContent = originalText;
-  }, 2000);
+  if (button) {
+    setTimeout(() => {
+      button.textContent = originalText;
+    }, 2000);
+  }
 };
-
 
 /* 9. BOOKING RECEIPT */
 
