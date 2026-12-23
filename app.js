@@ -53,6 +53,7 @@ function escapeHtml(value) {
 function safeUrl(value) {
   try {
     const url = new URL(value);
+
     return ["https:", "http:"].includes(url.protocol)
       ? url.href
       : "";
@@ -215,7 +216,6 @@ async function loadPackages() {
     <article class="package-card ${
       packageItem.name === "Standard" ? "featured" : ""
     }">
-
       <span class="package-label">
         ${escapeHtml(packageItem.name.toUpperCase())}
       </span>
@@ -239,7 +239,6 @@ async function loadPackages() {
       >
         Book ${escapeHtml(packageItem.name)}
       </a>
-
     </article>
   `).join("");
 }
@@ -314,9 +313,7 @@ window.copyAccount = async function(number, button) {
       const copied = document.execCommand("copy");
       input.remove();
 
-      if (!copied) {
-        throw new Error("Copy failed");
-      }
+      if (!copied) throw new Error("Copy failed");
     }
 
     button.textContent = "Copied ✓";
@@ -324,10 +321,8 @@ window.copyAccount = async function(number, button) {
     if (status) {
       status.textContent = "Account number copied successfully!";
     }
-
   } catch (error) {
     console.error("Copy error:", error);
-
     button.textContent = "Copy failed";
 
     if (status) {
@@ -355,168 +350,140 @@ function showBookingReceipt(row, bookingId) {
   const price = packagePrices[row.package_name] || 0;
 
   const receiptHtml = `
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>OBSA PHOTOGRAPHY Receipt</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBSA PHOTOGRAPHY Receipt</title>
 
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-          background: #f3f4f6;
-          padding: 24px;
-          color: #111;
-        }
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  padding: 24px;
+  color: #111;
+}
+.receipt {
+  max-width: 680px;
+  margin: auto;
+  background: white;
+  padding: 32px;
+  border: 2px solid #111;
+  border-radius: 16px;
+}
+.brand {
+  text-align: center;
+  color: #164bba;
+  font-size: 28px;
+  font-weight: bold;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+  gap: 15px;
+}
+.stamp {
+  margin-top: 18px;
+  padding: 12px;
+  background: #eef4ff;
+  border-radius: 8px;
+}
+.thanks {
+  text-align: center;
+  margin-top: 28px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+.sign {
+  text-align: right;
+  margin-top: 30px;
+  font-style: italic;
+  font-weight: bold;
+}
+button {
+  display: block;
+  margin: 25px auto;
+  padding: 13px 25px;
+  background: #164bba;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+@media print {
+  body { background: white; padding: 0; }
+  .receipt { border: none; }
+  button { display: none; }
+}
+</style>
+</head>
 
-        .receipt {
-          max-width: 680px;
-          margin: auto;
-          background: white;
-          padding: 32px;
-          border: 2px solid #111;
-          border-radius: 16px;
-        }
+<body>
+<div class="receipt">
 
-        .brand {
-          text-align: center;
-          color: #b5122b;
-          font-size: 28px;
-          font-weight: bold;
-        }
+<div class="brand">OBSA PHOTOGRAPHY</div>
+<p style="text-align:center">BOOKING RECEIPT</p>
 
-        .muted {
-          color: #555;
-        }
+<div class="line">
+<strong>Customer Name</strong>
+<span>${escapeHtml(row.customer_name)}</span>
+</div>
 
-        .line {
-          display: flex;
-          justify-content: space-between;
-          border-bottom: 1px solid #ddd;
-          padding: 10px 0;
-          gap: 15px;
-        }
+<div class="line">
+<strong>Booking ID</strong>
+<span>${escapeHtml(bookingId)}</span>
+</div>
 
-        .thanks {
-          text-align: center;
-          margin-top: 28px;
-          font-weight: bold;
-          line-height: 1.7;
-        }
+<div class="line">
+<strong>Package</strong>
+<span>${escapeHtml(row.package_name)} — ${price.toLocaleString()} ETB</span>
+</div>
 
-        .sign {
-          text-align: right;
-          margin-top: 30px;
-          font-style: italic;
-          font-weight: bold;
-        }
+<div class="line">
+<strong>Booking Fee</strong>
+<span>200 ETB</span>
+</div>
 
-        .stamp {
-          margin-top: 18px;
-          padding: 12px;
-          background: #fff4df;
-          border-radius: 8px;
-        }
+<div class="line">
+<strong>Payment Method</strong>
+<span>${escapeHtml(row.payment_method)}</span>
+</div>
 
-        button {
-          display: block;
-          margin: 25px auto;
-          padding: 13px 25px;
-          background: #b5122b;
-          color: white;
-          border: 0;
-          border-radius: 8px;
-          cursor: pointer;
-        }
+<div class="line">
+<strong>Booking Date</strong>
+<span>${escapeHtml(date)}</span>
+</div>
 
-        @media print {
-          body {
-            background: white;
-            padding: 0;
-          }
+<div class="stamp">
+<strong>Status: Pending payment verification</strong>
+<p>
+This receipt confirms submission of your booking request.
+It does not confirm that payment has been verified.
+</p>
+</div>
 
-          .receipt {
-            border: none;
-          }
+<div class="thanks">
+WAAN NU FILATTANIIF GUDDAA GALATOOMAA<br>
+OBSA PHOTOGRAPHY
+</div>
 
-          button {
-            display: none;
-          }
-        }
-      </style>
-    </head>
+<div class="sign">
+Signature: OBSA LAMI
+</div>
 
-    <body>
-      <div class="receipt">
+<p style="text-align:center">
+Thank you for choosing OBSA PHOTOGRAPHY.
+</p>
 
-        <div class="brand">OBSA PHOTOGRAPHY</div>
-        <p style="text-align:center">BOOKING RECEIPT</p>
+<button onclick="window.print()">Print / Save as PDF</button>
 
-        <div class="line">
-          <strong>Customer Name</strong>
-          <span>${escapeHtml(row.customer_name)}</span>
-        </div>
-
-        <div class="line">
-          <strong>Booking ID</strong>
-          <span>${escapeHtml(bookingId)}</span>
-        </div>
-
-        <div class="line">
-          <strong>Package</strong>
-          <span>
-            ${escapeHtml(row.package_name)} —
-            ${price.toLocaleString()} ETB
-          </span>
-        </div>
-
-        <div class="line">
-          <strong>Booking Fee</strong>
-          <span>200 ETB</span>
-        </div>
-
-        <div class="line">
-          <strong>Payment Method</strong>
-          <span>${escapeHtml(row.payment_method)}</span>
-        </div>
-
-        <div class="line">
-          <strong>Booking Date</strong>
-          <span>${escapeHtml(date)}</span>
-        </div>
-
-        <div class="stamp">
-          <strong>Status: Pending payment verification</strong>
-
-          <p>
-            This receipt confirms that your booking request was submitted.
-            It is not proof that payment has been verified or that the
-            booking is confirmed.
-          </p>
-        </div>
-
-        <div class="thanks">
-          WAAN NU FILATTANIIF GUDDAA GALATOOMAA<br>
-          OBSA PHOTOGRAPHY
-        </div>
-
-        <div class="sign">
-          Signature: OBSA LAMI
-        </div>
-
-        <p class="muted" style="text-align:center">
-          Thank you for choosing OBSA PHOTOGRAPHY.
-        </p>
-
-        <button onclick="window.print()">
-          Print / Save as PDF
-        </button>
-
-      </div>
-    </body>
-    </html>
-  `;
+</div>
+</body>
+</html>
+`;
 
   const box = $("bookingReceipt");
 
@@ -526,57 +493,41 @@ function showBookingReceipt(row, bookingId) {
 
   box.innerHTML = `
     <h3>Booking request submitted successfully!</h3>
-
-    <p>
-      Your Booking ID:
-      <strong>${escapeHtml(bookingId)}</strong>
-    </p>
-
-    <p>
-      Your receipt is ready. Tap below to open and save it as PDF.
-    </p>
-
+    <p>Your Booking ID: <strong>${escapeHtml(bookingId)}</strong></p>
+    <p>Your receipt is ready.</p>
     <button type="button" class="btn gradient" id="openReceiptBtn">
       View / Download Receipt
     </button>
   `;
 
   $("openReceiptBtn").addEventListener("click", () => {
-    const blob = new Blob(
-      [receiptHtml],
-      { type: "text/html" }
-    );
+    const blob = new Blob([receiptHtml], {
+      type: "text/html"
+    });
 
     const url = URL.createObjectURL(blob);
     const newWindow = window.open(url, "_blank");
 
     if (!newWindow) {
       const link = document.createElement("a");
-
       link.href = url;
       link.download = `OBSA-Receipt-${bookingId}.html`;
       link.click();
     }
 
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 60000);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   });
 }
 
 
-/* 10. BOOKING SUBMISSION */
+/* 10. BOOKING SUBMISSION — FIXED */
 
 async function submitBooking(form) {
   const status = $("bookingStatus");
+  const receiptBox = $("bookingReceipt");
 
-  if (status) {
-    status.textContent = "";
-  }
-
-  if ($("bookingReceipt")) {
-    $("bookingReceipt").hidden = true;
-  }
+  if (status) status.textContent = "";
+  if (receiptBox) receiptBox.hidden = true;
 
   if (!db) {
     if (status) {
@@ -590,8 +541,7 @@ async function submitBooking(form) {
   const proof = formData.get("payment_proof");
 
   if (!(proof instanceof File) || !proof.size) {
-    status.textContent =
-      "Please upload your 200 ETB payment screenshot.";
+    status.textContent = "Please upload your 200 ETB payment screenshot.";
     return;
   }
 
@@ -605,68 +555,92 @@ async function submitBooking(form) {
     return;
   }
 
-  status.textContent = "Uploading payment proof...";
+  if (status) status.textContent = "Uploading payment proof...";
 
-  const safeName = proof.name.replace(/[^a-zA-Z0-9.-]/g, "");
-  const path = `pending/${crypto.randomUUID()}-${safeName}`;
+  let path = null;
 
-  const upload = await db.storage
-    .from("payment-proofs")
-    .upload(path, proof, {
-      upsert: false,
-      contentType: proof.type
-    });
+  try {
+    const safeName = proof.name.replace(/[^a-zA-Z0-9.-]/g, "");
+    path = `pending/${crypto.randomUUID()}-${safeName}`;
 
-  if (upload.error) {
-    status.textContent =
-      "Payment proof upload failed: " + upload.error.message;
-    return;
-  }
-
-  const row = {
-    customer_name: formData.get("customer_name"),
-    phone: formData.get("phone"),
-    email: formData.get("email") || null,
-    service: formData.get("service"),
-    package_name: formData.get("package_name"),
-    event_date: formData.get("event_date") || null,
-    location: formData.get("location") || null,
-    message: formData.get("message") || null,
-    payment_method: formData.get("payment_method"),
-    status: "pending",
-    deposit_amount: 200,
-    deposit_status: "pending",
-    payment_proof_path: path
-  };
-
-  status.textContent = "Submitting booking...";
-
-  const { data, error } = await db
-    .from("bookings")
-    .insert(row)
-    .select("id")
-    .single();
-
-  if (error) {
-    await db.storage
+    const upload = await db.storage
       .from("payment-proofs")
-      .remove([path]);
+      .upload(path, proof, {
+        upsert: false,
+        contentType: proof.type
+      });
 
-    status.textContent =
-      "Booking could not be submitted: " + error.message;
+    if (upload.error) {
+      throw new Error("Payment proof upload failed: " + upload.error.message);
+    }
 
-    return;
+    const row = {
+      customer_name: formData.get("customer_name"),
+      phone: formData.get("phone"),
+      email: formData.get("email") || null,
+      service: formData.get("service"),
+      package_name: formData.get("package_name"),
+      event_date: formData.get("event_date") || null,
+      location: formData.get("location") || null,
+      message: formData.get("message") || null,
+      payment_method: formData.get("payment_method"),
+      status: "pending",
+      deposit_amount: 200,
+      deposit_status: "pending",
+      payment_proof_path: path
+    };
+
+    if (status) status.textContent = "Submitting booking...";
+
+    /*
+      IMPORTANT:
+      Insert without .select().
+      This avoids requiring SELECT permission for public customers.
+    */
+
+    const { error } = await db
+      .from("bookings")
+      .insert(row);
+
+    if (error) {
+      throw new Error("Booking could not be submitted: " + error.message);
+    }
+
+    /*
+      Do not invent a database booking ID.
+      Show a temporary receipt reference to the customer.
+    */
+
+    const bookingReference =
+      "OBSA-" + Date.now().toString().slice(-8);
+
+    form.reset();
+
+    if (status) {
+      status.textContent =
+        "Booking submitted successfully! Admin will verify your payment.";
+    }
+
+    showBookingReceipt(row, bookingReference);
+
+  } catch (error) {
+    console.error("Booking submission error:", error);
+
+    if (path) {
+      const cleanup = await db.storage
+        .from("payment-proofs")
+        .remove([path]);
+
+      if (cleanup.error) {
+        console.warn("Could not remove unused payment proof:", cleanup.error.message);
+      }
+    }
+
+    if (status) {
+      status.textContent = error.message ||
+        "Booking failed. Please try again.";
+    }
   }
-
-  form.reset();
-
-  status.textContent =
-    "Booking submitted. Admin must verify your payment before confirming it.";
-
-  showBookingReceipt(
-    row,
-    data?.id || "OBSA-" + Date.now()
-  );
 }
 
 
@@ -675,9 +649,7 @@ async function submitBooking(form) {
 async function submitMessage(form) {
   const status = $("messageStatus");
 
-  if (status) {
-    status.textContent = "";
-  }
+  if (status) status.textContent = "";
 
   if (!db) {
     status.textContent =
@@ -698,7 +670,6 @@ async function submitMessage(form) {
 
     status.textContent =
       "Could not send. Please try again or contact us by phone.";
-
   } else {
     status.textContent =
       "Thank you! Your message has been sent.";
@@ -746,9 +717,7 @@ function initializeReveal() {
   });
 
   if (!("IntersectionObserver" in window)) {
-    elements.forEach(element => {
-      element.classList.add("show");
-    });
+    elements.forEach(element => element.classList.add("show"));
     return;
   }
 
@@ -763,9 +732,7 @@ function initializeReveal() {
     threshold: 0.12
   });
 
-  elements.forEach(element => {
-    observer.observe(element);
-  });
+  elements.forEach(element => observer.observe(element));
 }
 
 
@@ -780,20 +747,10 @@ function initializeReveal() {
   lightbox.id = "obsaLightbox";
 
   lightbox.innerHTML = `
-    <button class="obsa-lightbox-close" aria-label="Close">
-      &times;
-    </button>
-
-    <button class="obsa-lightbox-prev" aria-label="Previous">
-      ‹
-    </button>
-
+    <button class="obsa-lightbox-close" aria-label="Close">&times;</button>
+    <button class="obsa-lightbox-prev" aria-label="Previous">‹</button>
     <img src="" alt="Gallery preview">
-
-    <button class="obsa-lightbox-next" aria-label="Next">
-      ›
-    </button>
-
+    <button class="obsa-lightbox-next" aria-label="Next">›</button>
     <p class="obsa-lightbox-caption"></p>
   `;
 
@@ -818,8 +775,7 @@ function initializeReveal() {
     maxWidth: "90%",
     maxHeight: "80vh",
     objectFit: "contain",
-    borderRadius: "12px",
-    boxShadow: "0 0 35px #000"
+    borderRadius: "12px"
   });
 
   function images() {
@@ -830,11 +786,9 @@ function initializeReveal() {
 
   function showImage(index) {
     const list = images();
-
     if (!list.length) return;
 
     current = (index + list.length) % list.length;
-
     preview.src = list[current].src;
     preview.alt = list[current].alt || "OBSA Photography";
 
@@ -851,11 +805,8 @@ function initializeReveal() {
   }
 
   gallery.addEventListener("click", event => {
-    const image = event.target.closest("img");
-
-    if (!image) return;
-
-    showImage(images().indexOf(image));
+    const selected = event.target.closest("img");
+    if (selected) showImage(images().indexOf(selected));
   });
 
   lightbox.querySelector(".obsa-lightbox-close")
@@ -868,25 +819,15 @@ function initializeReveal() {
     .addEventListener("click", () => showImage(current + 1));
 
   lightbox.addEventListener("click", event => {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
+    if (event.target === lightbox) closeLightbox();
   });
 
   document.addEventListener("keydown", event => {
     if (lightbox.style.display !== "flex") return;
 
-    if (event.key === "Escape") {
-      closeLightbox();
-    }
-
-    if (event.key === "ArrowRight") {
-      showImage(current + 1);
-    }
-
-    if (event.key === "ArrowLeft") {
-      showImage(current - 1);
-    }
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") showImage(current + 1);
+    if (event.key === "ArrowLeft") showImage(current - 1);
   });
 })();
 
@@ -895,7 +836,6 @@ function initializeReveal() {
 
 (function() {
   const hero = document.querySelector(".hero");
-
   if (!hero) return;
 
   const slides = [
@@ -966,7 +906,6 @@ function initializeReveal() {
 
 function initializeWebsite() {
   initializeReveal();
-
   loadPublicContent();
   loadPackages();
   loadWebsiteSettings();
@@ -978,4 +917,4 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initializeWebsite);
 } else {
   initializeWebsite();
-                        }
+}
